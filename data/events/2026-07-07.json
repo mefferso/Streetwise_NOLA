@@ -30,13 +30,13 @@
       "lat": 29.923758460000045,
       "lon": -90.00808591999998,
       "object_id": 2870,
-      "observations": 74,
+      "observations": 75,
       "source_layer": 3,
       "time_create": 1783444279000,
       "time_create_utc": 1783462279000,
       "title": "TO GENERAL DE GAULLE"
     }
   ],
-  "last_archive_run_utc": "2026-12-13T23:43:47.589600Z",
+  "last_archive_run_utc": "2026-12-15T08:34:22.833644Z",
   "timezone": "America/Chicago"
 }
