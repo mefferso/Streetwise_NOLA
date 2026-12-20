@@ -30,13 +30,13 @@
       "lat": 30.014295030000028,
       "lon": -89.96769164999995,
       "object_id": 2951,
-      "observations": 5,
+      "observations": 6,
       "source_layer": 3,
       "time_create": 1797166707000,
       "time_create_utc": 1797188307000,
       "title": "FLOOD EVENT"
     }
   ],
-  "last_archive_run_utc": "2026-12-18T23:38:10.316735Z",
+  "last_archive_run_utc": "2026-12-20T00:32:24.497532Z",
   "timezone": "America/Chicago"
 }
