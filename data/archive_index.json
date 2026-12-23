@@ -69,8 +69,13 @@
       "active_count": 0,
       "date": "2026-12-13",
       "event_count": 1
+    },
+    {
+      "active_count": 0,
+      "date": "2026-12-22",
+      "event_count": 20
     }
   ],
-  "generated_utc": "2026-12-23T07:24:10.310559Z",
+  "generated_utc": "2026-12-23T15:04:23.833894Z",
   "timezone": "America/Chicago"
 }

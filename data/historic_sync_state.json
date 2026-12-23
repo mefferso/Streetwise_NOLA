@@ -1,7 +1,7 @@
 {
-  "last_success_utc": "2026-12-22T08:00:54.547342Z",
+  "last_success_utc": "2026-12-23T15:04:19.048277Z",
   "layer_id": 3,
   "lookback_days": 180,
-  "records_considered": 92,
+  "records_considered": 112,
   "service_url": "https://eocgis.nola.gov:6443/arcgis/rest/services/Rainwater/Flooding/MapServer"
 }
