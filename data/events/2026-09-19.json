@@ -30,13 +30,13 @@
       "lat": 29.930807120000054,
       "lon": -90.02465652999996,
       "object_id": 2195,
-      "observations": 74,
+      "observations": 75,
       "source_layer": 3,
       "time_create": 1789849682000,
       "time_create_utc": 1789867682000,
       "title": "BLK OF"
     }
   ],
-  "last_archive_run_utc": "2026-12-23T15:04:19.048277Z",
+  "last_archive_run_utc": "2026-12-24T20:18:57.593303Z",
   "timezone": "America/Chicago"
 }
