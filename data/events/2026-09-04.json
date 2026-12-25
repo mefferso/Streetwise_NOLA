@@ -30,13 +30,13 @@
       "lat": 29.977682730000026,
       "lon": -90.08095516999998,
       "object_id": 2908,
-      "observations": 84,
+      "observations": 85,
       "source_layer": 3,
       "time_create": 1788514503000,
       "time_create_utc": 1788532503000,
       "title": "CC'S COFFEE"
     }
   ],
-  "last_archive_run_utc": "2026-12-24T20:18:57.593303Z",
+  "last_archive_run_utc": "2026-12-25T23:54:48.367628Z",
   "timezone": "America/Chicago"
 }
