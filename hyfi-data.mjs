@@ -125,7 +125,7 @@ export function readingTrend(series, sensor, now) {
   const [previous, latest] = series.slice(-2);
   if (!latest || latest.rawTime !== sensor.rawTime || sensorState(latest, now) !== 'reading' ||
       previous.value === null || previous.status !== 'installed' ||
-      latest.time - previous.time > 20 * 60_000 ||
+      latest.time - previous.time > STALE_MS ||
       latest.bedHeight !== previous.bedHeight || latest.sensorHeight !== previous.sensorHeight ||
       latest.mount !== previous.mount) return '';
   if (latest.value > previous.value) return '↑ Rising raw reading';

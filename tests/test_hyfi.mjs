@@ -62,7 +62,7 @@ test('deduplicates by raw timestamp and derives trends from consecutive usable r
   assert.equal(readingTrend([{...prior, value: 0}, sensor], sensor, now), '↓ Falling raw reading');
   const missing = {...prior, rawTime: raw - 600_000, time: instant - 600_000, value: null};
   assert.equal(readingTrend([prior, missing, sensor], sensor, now), '');
-  assert.equal(readingTrend([{...prior, time: instant - 21 * 60_000}, sensor], sensor, now), '');
+  assert.equal(readingTrend([{...prior, time: instant - STALE_MS - 1}, sensor], sensor, now), '');
   assert.equal(readingTrend([wrongMount, sensor], sensor, now), '');
   assert.equal(readingTrend([sensor], sensor, now), '');
 });
