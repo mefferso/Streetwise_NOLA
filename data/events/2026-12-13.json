@@ -4,7 +4,6 @@
   "event_count": 1,
   "events": [
     {
-      "active": false,
       "address": "READ BLVD / OLD GENTILLY RD",
       "attributes": {
         "Address": "READ BLVD / OLD GENTILLY RD",
@@ -24,14 +23,18 @@
       },
       "event_id": "incident-20261213-013368",
       "event_time_local": "2026-12-13T12:58:27-06:00",
-      "first_seen_utc": "2026-12-13T12:58:27-06:00",
       "incident": "013368",
-      "last_seen_utc": "2026-12-13T12:58:27-06:00",
       "lat": 30.014295030000028,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -89.96769164999995,
       "object_id": 2951,
-      "observations": 13,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-12-13T23:43:47.589600Z"
+        }
+      },
       "time_create": 1797166707000,
       "time_create_utc": 1797188307000,
       "title": "FLOOD EVENT"

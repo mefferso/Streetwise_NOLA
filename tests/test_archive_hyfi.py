@@ -64,6 +64,17 @@ class HyfiArchiveTest(unittest.TestCase):
         self.assertEqual(hyfi.archive([feature(raw=None, oid=51)], NOW, self.directory), (0, 0))
         self.assertEqual(len(self.read("undated.jsonl")[0]["observations"]), 2)
 
+    def test_index_identifies_capture_day_without_moving_the_original_observation(self):
+        captured = datetime(2026, 12, 29, 2, tzinfo=timezone.utc)
+        self.assertEqual(hyfi.archive([feature()], captured, self.directory), (1, 0))
+        target = self.directory / "index.json"
+        entry = json.loads(target.read_text())["2026-12-28"]
+        self.assertEqual(entry["capture_days"], ["2026-12-28"])
+        self.assertEqual(entry["sites"], {"abc": "2026-12-29T02:00:00+00:00"})
+        before = target.read_bytes()
+        self.assertEqual(hyfi.archive([feature()], captured, self.directory), (0, 0))
+        self.assertEqual(target.read_bytes(), before)
+
     def test_fetches_all_pages_and_validates_ordinal(self):
         calls = []
 

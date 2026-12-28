@@ -18,6 +18,7 @@ const state = {
   timer: null,
   mode: 'live',
   archiveDate: null,
+  reportRequest: 0,
 };
 
 const map = L.map('map', {
@@ -41,6 +42,7 @@ const els = {
   updatedLine: document.getElementById('updatedLine'),
   layerControls: document.getElementById('layerControls'),
   reportCount: document.getElementById('reportCount'),
+  reportHeading: document.getElementById('reportHeading'),
   reportList: document.getElementById('reportList'),
   liveViewBtn: document.getElementById('liveViewBtn'),
   archiveViewBtn: document.getElementById('archiveViewBtn'),
@@ -77,6 +79,7 @@ async function refreshAll({ fitBounds = false } = {}) {
     await loadArchive(els.archiveDate.value, { fitBounds });
     return;
   }
+  const request = ++state.reportRequest;
   setStatus('Loading City 21F flood layer…');
   clearExtraArchiveMarkers();
   clearMap();
@@ -84,12 +87,17 @@ async function refreshAll({ fitBounds = false } = {}) {
   try {
     const enabledLayers = state.layers.filter((layer) => layer.enabled);
     const responses = await Promise.allSettled(enabledLayers.map(queryLayer));
+    if (request !== state.reportRequest) return;
     const reports = [];
     const errors = [];
 
     responses.forEach((response, index) => {
       const layer = enabledLayers[index];
-      if (response.status === 'fulfilled') reports.push(...response.value);
+      if (response.status === 'fulfilled') {
+        layer.count = response.value.length;
+        response.value.forEach(addReportToMap);
+        reports.push(...response.value);
+      }
       else errors.push(`${layer.label}: ${response.reason?.message || response.reason}`);
     });
 
@@ -109,6 +117,7 @@ async function refreshAll({ fitBounds = false } = {}) {
 
     els.updatedLine.textContent = `Last update: ${new Date().toLocaleString()}`;
   } catch (error) {
+    if (request !== state.reportRequest) return;
     console.error(error);
     setStatus(`Error: ${error.message}`, true);
   }
@@ -120,6 +129,7 @@ function setViewMode(mode) {
   els.liveViewBtn.classList.toggle('active', mode === 'live');
   els.archiveViewBtn.classList.toggle('active', mode === 'archive');
   els.archiveControls.hidden = mode !== 'archive';
+  els.reportHeading.textContent = mode === 'archive' ? 'Archived CAD flood reports' : 'Active flood reports';
   els.autoRefreshToggle.disabled = mode === 'archive';
   configureAutoRefresh();
   if (mode === 'archive') loadArchive(els.archiveDate.value, { fitBounds: true });
@@ -128,6 +138,8 @@ function setViewMode(mode) {
 
 async function loadArchive(date, { fitBounds = false } = {}) {
   if (!date) return;
+  const request = ++state.reportRequest;
+  window.dispatchEvent(new CustomEvent('deja-archive-date', {detail: {date}}));
   clearExtraArchiveMarkers();
   loadCityAlertArchive(date);
   loadVerifiedStreetwiseArchive(date);
@@ -140,6 +152,7 @@ async function loadArchive(date, { fitBounds = false } = {}) {
     if (response.status === 404) throw new Error('No 21F incident catalog for this date. Other archived reports may still appear below and on the map.');
     if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
     const catalog = await response.json();
+    if (request !== state.reportRequest) return;
     const reports = (catalog.events || []).map(normalizeArchivedEvent).filter(Boolean);
     reports.forEach(addReportToMap);
     state.reports = reports;
@@ -148,11 +161,13 @@ async function loadArchive(date, { fitBounds = false } = {}) {
     renderLayerControls();
     if (fitBounds) fitToReports(reports);
 
-    const activeCount = reports.filter((report) => report.active).length;
+    const liveCount = reports.filter(report => report.sources['1']?.first_capture_utc).length;
     setStatus(`${reports.length} archived flood report${reports.length === 1 ? '' : 's'} for ${date}`);
-    els.updatedLine.textContent = `Archive through: ${formatActualTime(catalog.last_archive_run_utc) || '—'}`;
-    els.archiveStatus.textContent = `${reports.length} unique; ${activeCount} still active at the last capture.`;
+    const catalogTime = formatActualTime(catalog.last_archive_run_utc);
+    els.updatedLine.textContent = catalogTime ? `Catalog updated ${catalogTime} CT` : 'Catalog update time unknown';
+    els.archiveStatus.textContent = `${liveCount} of ${reports.length} reports have a confirmed live capture.`;
   } catch (error) {
+    if (request !== state.reportRequest) return;
     state.reports = [];
     state.layers[0].count = 0;
     renderReports();
@@ -174,15 +189,13 @@ function normalizeArchivedEvent(event) {
     title: cleanValue(event.title || event.attributes?.Type || 'Flood report'),
     address: cleanValue(event.address),
     timeRaw: event.time_create,
-    timeValue: parseArcGisTime(event.time_create),
+    timeValue: event.time_create_utc ? new Date(event.time_create_utc).getTime() : parseArcGisTime(event.time_create),
     lat: event.lat,
     lng: event.lon,
     attributes: event.attributes || {},
     archive: true,
-    active: Boolean(event.active),
-    firstSeen: event.first_seen_utc,
-    lastSeen: event.last_seen_utc,
-    observations: event.observations || 1,
+    sources: event.sources ?? (event.source_layer ? {[event.source_layer]: {}} : {}),
+    absentBy: event.live_absent_by_utc,
   };
 }
 
@@ -201,11 +214,7 @@ async function queryLayer(layer) {
   if (data.error) throw new Error(data.error.message || JSON.stringify(data.error));
 
   const features = Array.isArray(data.features) ? data.features : [];
-  layer.count = features.length;
-  return features.map((feature) => normalizeFeature(feature, layer)).filter(Boolean).map((report) => {
-    addReportToMap(report);
-    return report;
-  });
+  return features.map(feature => normalizeFeature(feature, layer)).filter(Boolean);
 }
 
 async function fetchJson(url) {
@@ -274,16 +283,40 @@ function addReportToMap(report) {
   report.marker = marker;
 }
 
+function archiveSource(report) {
+  const source = report.sources;
+  return [
+    source['1'] && (source['1'].first_capture_utc ? 'Confirmed live-layer capture' : 'Live-layer source recorded'),
+    source['2'] && '24-hour CAD layer',
+    source['3'] && 'Historical CAD flood report',
+  ].filter(Boolean).join(' · ') || 'Source layer unknown';
+}
+
+function cadCaptureTime(value) {
+  const time = formatActualTime(value);
+  return time ? `${time} CT` : 'Unknown';
+}
+
 function renderPopup(report) {
   const time = formatTime(report.timeValue, report.timeRaw);
   const rows = [
     `<div class="popup-title">${escapeHtml(report.address || report.layerLabel)}</div>`,
+    `<div class="popup-row"><strong>Reported</strong> ${escapeHtml(time || 'Unknown')}</div>`,
   ];
-  if (time) rows.push(`<div class="popup-row"><strong>Time:</strong> ${escapeHtml(time)}</div>`);
   if (report.archive) {
-    rows.push(`<div class="popup-row"><strong>Status:</strong> ${report.active ? 'Active at last capture' : 'Cleared from live layer'}</div>`);
-    rows.push(`<div class="popup-row"><strong>First seen:</strong> ${escapeHtml(formatActualTime(report.firstSeen))}</div>`);
-    rows.push(`<div class="popup-row"><strong>Last seen:</strong> ${escapeHtml(formatActualTime(report.lastSeen))}</div>`);
+    const sources = report.sources;
+    const details = [
+      ['Source', archiveSource(report)],
+      ...(sources['1'] ? [['First live capture', cadCaptureTime(sources['1'].first_capture_utc)],
+        ['Last live capture', cadCaptureTime(sources['1'].last_capture_utc)]] : []),
+      ...(sources['2'] ? [['24-hour layer capture', cadCaptureTime(sources['2'].first_capture_utc)]] : []),
+      ...(sources['3'] ? [['Historical layer capture', cadCaptureTime(sources['3'].first_capture_utc)]] : []),
+      ...(report.absentBy ? [['Absent at later live poll', cadCaptureTime(report.absentBy)]] : []),
+      ['Flood duration', 'Unknown'],
+      ['Water depth', 'Not reported in CAD fields'],
+    ];
+    rows.push(...details.map(([label, value]) =>
+      `<div class="popup-row"><strong>${label}</strong> ${escapeHtml(value)}</div>`));
   }
   return rows.join('');
 }
@@ -291,14 +324,18 @@ function renderPopup(report) {
 function renderReports() {
   els.reportCount.textContent = String(state.reports.length);
   if (!state.reports.length) {
-    els.reportList.innerHTML = '<p class="muted">No active flood reports returned.</p>';
+    els.reportList.innerHTML = state.mode === 'archive'
+      ? '<p class="muted">No archived CAD reports for this date.</p>'
+      : '<p class="muted">No active flood reports returned.</p>';
     return;
   }
   els.reportList.innerHTML = state.reports.map((report) => {
     const time = formatTime(report.timeValue, report.timeRaw) || 'Time unavailable';
     const extra = pickInterestingAttributes(report.attributes);
     const archiveStatus = report.archive
-      ? `<div class="report-archive-status ${report.active ? 'active' : 'cleared'}">${report.active ? 'Active at last capture' : 'Cleared'} · Last seen ${escapeHtml(formatActualTime(report.lastSeen))}</div>`
+      ? `<div class="report-archive-status">${escapeHtml(archiveSource(report))}
+          ${report.absentBy ? `<br>Absent at later live poll ${escapeHtml(cadCaptureTime(report.absentBy))}` : ''}
+          <br>Flood duration unknown</div>`
       : '';
     return `
       <article class="report-card" data-report-id="${escapeHtml(String(report.id))}">

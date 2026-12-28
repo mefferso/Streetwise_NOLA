@@ -8,13 +8,14 @@ This project is a static web app that queries the City of New Orleans' public 21
 
 - Live ArcGIS REST queries
 - Streetwise reported flooding layer and independent City water-level feeds
-- Optional Hyfi sensor overlay with raw observation hydrographs
+- Optional Hyfi sensor overlay with live and historical raw observation hydrographs
 - Leaflet map with clickable flood report markers
 - Side panel with report cards and timestamps
 - Manual refresh and optional auto-refresh
 - Optional GitHub Actions archive of active flood reports
 
 See the [Hyfi verification and archive notes](docs/HYFI_FLOOD_SENSORS.md) for source availability, measurement limitations, and the separate sensor archive.
+The [CAD archive evidence notes](docs/CAD_ARCHIVE_INTEGRITY.md) describe incident times, source layers, verified captures, and the December 22 archive repair.
 
 ## Current data source
 

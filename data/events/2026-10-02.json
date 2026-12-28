@@ -4,7 +4,6 @@
   "event_count": 2,
   "events": [
     {
-      "active": false,
       "address": "ST CLAUDE AV / SISTER ST (5E01)",
       "attributes": {
         "Address": "ST CLAUDE AV / SISTER ST (5E01)",
@@ -24,20 +23,23 @@
       },
       "event_id": "incident-20261002-001693",
       "event_time_local": "2026-10-02T15:02:08-05:00",
-      "first_seen_utc": "2026-10-02T15:02:08-05:00",
       "incident": "001693",
-      "last_seen_utc": "2026-10-02T15:02:08-05:00",
       "lat": 29.963519980000058,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -90.02640901999996,
       "object_id": 1428,
-      "observations": 66,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-10-03T18:36:43.047787Z"
+        }
+      },
       "time_create": 1790953328000,
       "time_create_utc": 1790971328000,
       "title": "FLOOD EVENT"
     },
     {
-      "active": false,
       "address": "1800 GENTILLY BLVD",
       "attributes": {
         "Address": "1800 GENTILLY BLVD",
@@ -57,14 +59,18 @@
       },
       "event_id": "incident-20261002-001681",
       "event_time_local": "2026-10-02T14:51:24-05:00",
-      "first_seen_utc": "2026-10-02T14:51:24-05:00",
       "incident": "001681",
-      "last_seen_utc": "2026-10-02T14:51:24-05:00",
       "lat": 29.985218330000066,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -90.07626032999997,
       "object_id": 2909,
-      "observations": 66,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-10-03T18:36:43.047787Z"
+        }
+      },
       "time_create": 1790952684000,
       "time_create_utc": 1790970684000,
       "title": "FLOOD EVENT"

@@ -80,13 +80,18 @@
             <input id="archiveDate" type="date" />
             <button id="loadArchiveBtn" type="button">Load</button>
           </div>
+          <div id="hyfiPlayback" class="hyfi-playback" hidden>
+            <label for="hyfiArchiveTime">Hyfi playback time</label>
+            <input id="hyfiArchiveTime" type="range" min="0" step="1" aria-describedby="hyfiArchiveClock" />
+            <output id="hyfiArchiveClock" for="hyfiArchiveTime"></output>
+          </div>
           <div id="archiveStatus" class="muted">Choose a date to view preserved reports.</div><div id="verifiedStreetwiseArchive" class="alert-archive"></div><div id="alertArchive" class="alert-archive" aria-live="polite"></div>
         </div>
       </section>
 
       <section class="panel reports-panel">
         <div class="section-row">
-          <h2>Active flood reports</h2>
+          <h2 id="reportHeading">Active flood reports</h2>
           <span id="reportCount" class="count-pill">0</span>
         </div>
         <div id="reportList" class="report-list"></div>

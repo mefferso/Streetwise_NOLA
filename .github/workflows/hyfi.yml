@@ -7,7 +7,10 @@ on:
   pull_request:
     paths:
       - '.github/workflows/hyfi.yml'
+      - 'scripts/archive_flood_reports.py'
       - 'scripts/archive_hyfi.py'
+      - 'scripts/backfill_history.py'
+      - 'scripts/repair_cad_archive.py'
       - 'tests/**'
       - 'hyfi*.mjs'
       - 'app.js'

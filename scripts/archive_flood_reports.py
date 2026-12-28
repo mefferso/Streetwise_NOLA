@@ -74,7 +74,9 @@ def fetch_layer(layer_id: int) -> list[dict[str, Any]]:
     offset = 0
     while True:
         data = fetch_json(build_query_url(layer_id, offset=offset))
-        page = data.get("features") or []
+        page = data.get("features")
+        if not isinstance(page, list) or (not page and data.get("exceededTransferLimit")):
+            raise ValueError(f"Layer {layer_id} returned an incomplete or invalid feature page")
         features.extend(page)
         if not data.get("exceededTransferLimit") and len(page) < PAGE_SIZE:
             break
@@ -267,11 +269,54 @@ def historic_sync_due(run_time: datetime) -> bool:
     return (run_time - previous).total_seconds() >= HISTORIC_SYNC_INTERVAL_SECONDS
 
 
+def correct_legacy_metadata(event: dict[str, Any]) -> dict[str, Any]:
+    """Discard unsupported legacy interpretations while preserving the original report."""
+    if "sources" in event:
+        return event
+    sources = {}
+    if event.get("source_layer") in (LIVE_LAYER_ID, RECENT_LAYER_ID, HISTORIC_LAYER_ID):
+        sources[str(event["source_layer"])] = {}
+    original = {key: value for key, value in event.items()
+                if key not in {"first_seen_utc", "last_seen_utc", "observations", "active"}}
+    return {**original, "sources": sources, "live_observation_count": 0, "live_absent_by_utc": None}
+
+
+def capture_time(value: str) -> datetime:
+    return datetime.fromisoformat(value.replace("Z", "+00:00"))
+
+
+def record_capture(event: dict[str, Any], layer: int, captured_at: str) -> None:
+    source = event["sources"].setdefault(str(layer), {})
+    first = source.get("first_capture_utc")
+    if not first or capture_time(captured_at) < capture_time(first):
+        source["first_capture_utc"] = captured_at
+    # Reconciliation proves a historical capture; repeating it adds no live evidence.
+    if layer != LIVE_LAYER_ID:
+        return
+    last = source.get("last_capture_utc")
+    if not last or capture_time(captured_at) > capture_time(last):
+        source["last_capture_utc"] = captured_at
+        event["live_observation_count"] += 1
+        if event["live_absent_by_utc"] and capture_time(captured_at) >= capture_time(event["live_absent_by_utc"]):
+            event["live_absent_by_utc"] = None
+
+
+def live_present(event: dict[str, Any]) -> bool:
+    return bool(event.get("sources", {}).get("1", {}).get("last_capture_utc")
+                and not event.get("live_absent_by_utc"))
+
+
+def write_catalog(path: Path, catalog: dict[str, Any], run_iso: str) -> None:
+    catalog["last_archive_run_utc"] = run_iso
+    catalog["event_count"] = len(catalog["events"])
+    catalog["active_count"] = sum(live_present(event) for event in catalog["events"])
+    path.write_text(json.dumps(catalog, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+
 def merge_catalog_event(
     report: dict[str, Any],
     *,
     run_iso: str,
-    active_ids: set[str],
     fallback_date: str,
 ) -> tuple[str, bool]:
     when = parse_local_datetime(report.get("event_time_local"))
@@ -280,58 +325,56 @@ def merge_catalog_event(
     catalog = load_json(events_path, {
         "date": event_date,
         "timezone": "America/Chicago",
-        "last_archive_run_utc": run_iso,
-        "event_count": 0,
-        "active_count": 0,
         "events": [],
     })
-    before = json.dumps(catalog, sort_keys=True)
-    events_by_id = {event.get("event_id"): event for event in catalog.get("events", []) if event.get("event_id")}
-
-    incoming_event_id = report["event_id"]
-    event_id = incoming_event_id
+    events_by_id = {event["event_id"]: event for event in catalog["events"]}
+    event_id = report["event_id"]
     existing = events_by_id.get(event_id)
-    # Existing archives used incident-only IDs. Reuse an old ID when it is the
-    # same incident on the same daily catalog, preventing duplicates during the
-    # transition to date-qualified IDs.
     if existing is None and report.get("incident"):
         existing = next(
             (event for event in events_by_id.values() if event.get("incident") == report.get("incident")),
             None,
         )
-        if existing and existing.get("event_id"):
+        if existing:
             event_id = existing["event_id"]
-            report = {**report, "event_id": event_id}
-    is_active = incoming_event_id in active_ids or event_id in active_ids
-    first_seen = existing.get("first_seen_utc") if existing else None
-    if not first_seen:
-        first_seen = report.get("event_time_local") or run_iso
-    observations = int(existing.get("observations", 0)) + 1 if existing else 1
 
-    events_by_id[event_id] = {
-        **report,
-        "first_seen_utc": first_seen,
-        "last_seen_utc": run_iso if is_active else (existing.get("last_seen_utc") if existing else (report.get("event_time_local") or run_iso)),
-        "observations": observations,
-        "active": is_active,
-    }
-
-    events = sorted(
-        events_by_id.values(),
-        key=lambda event: event.get("time_create_utc") or 0,
-        reverse=True,
+    event = correct_legacy_metadata(existing if existing else report)
+    # Keep the incoming report payload; source membership is tracked independently.
+    event = {**event, **report, "event_id": event_id}
+    event["sources"] = {layer: dict(evidence) for layer, evidence in event["sources"].items()}
+    record_capture(event, report["source_layer"], run_iso)
+    if event == existing:
+        return event_date, False
+    events_by_id[event_id] = event
+    catalog["events"] = sorted(
+        events_by_id.values(), key=lambda item: item.get("time_create_utc") or 0, reverse=True
     )
-    catalog.update({
-        "last_archive_run_utc": run_iso,
-        "event_count": len(events),
-        "active_count": sum(1 for event in events if event.get("active")),
-        "events": events,
-    })
-    after = json.dumps(catalog, sort_keys=True)
-    if after != before:
-        events_path.write_text(json.dumps(catalog, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-        return event_date, True
-    return event_date, False
+    write_catalog(events_path, catalog, run_iso)
+    return event_date, True
+
+
+def record_live_absences(
+    live_reports: list[dict[str, Any]] | None, captured_at: str
+) -> set[str]:
+    """Only a completed live query can establish absence of an earlier live report."""
+    if live_reports is None:
+        return set()
+    ids = {report["event_id"] for report in live_reports}
+    incidents = {(report.get("event_time_local") or "")[:10] + ":" + str(report["incident"])
+                 for report in live_reports if report.get("incident")}
+    changed = set()
+    for path in EVENTS_DIR.glob("*.json"):
+        catalog = load_json(path, {})
+        for event in catalog.get("events", []):
+            if not live_present(event) or capture_time(event["sources"]["1"]["last_capture_utc"]) >= capture_time(captured_at):
+                continue
+            if event["event_id"] in ids or f"{path.stem}:{event.get('incident')}" in incidents:
+                continue
+            event["live_absent_by_utc"] = captured_at
+            changed.add(path.stem)
+        if path.stem in changed:
+            write_catalog(path, catalog, captured_at)
+    return changed
 
 
 def rebuild_index() -> None:
@@ -350,7 +393,19 @@ def rebuild_index() -> None:
         "generated_utc": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
         "dates": dates,
     }
+    if load_json(INDEX_PATH, {}).get("dates") == dates:
+        return
     INDEX_PATH.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+
+def poll(layer_id: int) -> tuple[list[dict[str, Any]] | None, str | None]:
+    try:
+        features = fetch_layer(layer_id)
+        observed_at = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+        return deduplicate_reports([normalize_feature(feature, layer_id) for feature in features]), observed_at
+    except Exception as exc:
+        print(f"Layer {layer_id} unavailable: {exc}", file=sys.stderr)
+        return None, None
 
 
 def main() -> int:
@@ -362,19 +417,9 @@ def main() -> int:
     ARCHIVE_DIR.mkdir(parents=True, exist_ok=True)
     EVENTS_DIR.mkdir(parents=True, exist_ok=True)
 
-    live_features = fetch_layer(LIVE_LAYER_ID)
-    recent_features = fetch_layer(RECENT_LAYER_ID)
-    live_reports = deduplicate_reports(
-        [normalize_feature(feature, LIVE_LAYER_ID) for feature in live_features]
-    )
-    recent_reports = deduplicate_reports(
-        [normalize_feature(feature, RECENT_LAYER_ID) for feature in recent_features]
-    )
-    active_ids = {report["event_id"] for report in live_reports}
-
-    # Current snapshot is based on the 24-hour layer. This is deliberately more
-    # forgiving than the live-only source and protects against short events.
-    reports = sorted(recent_reports, key=lambda report: report.get("time_create_utc") or 0, reverse=True)
+    live_reports, live_at = poll(LIVE_LAYER_ID)
+    recent_reports, recent_at = poll(RECENT_LAYER_ID)
+    reports = sorted(recent_reports or [], key=lambda report: report.get("time_create_utc") or 0, reverse=True)
     snapshot = {
         "run_time_utc": run_iso,
         "local_date": local_date,
@@ -383,6 +428,10 @@ def main() -> int:
         "layer_id": RECENT_LAYER_ID,
         "feature_count": len(reports),
         "reports": reports,
+        "recent_captured_at_utc": recent_at,
+        "live_captured_at_utc": live_at,
+        "live_source_url": build_query_url(LIVE_LAYER_ID),
+        "live_reports": live_reports,
     }
     previous_snapshot = load_json(LATEST_PATH, {})
     previous_reports = previous_snapshot.get("reports")
@@ -395,7 +444,12 @@ def main() -> int:
     reports_changed = previous_reports != reports
     new_local_day = previous_snapshot.get("local_date") != local_date
     heartbeat_due = previous_run is None or (run_time - previous_run).total_seconds() >= HEARTBEAT_INTERVAL_SECONDS
-    capture_snapshot = reports_changed or new_local_day or heartbeat_due
+    live_changed = previous_snapshot.get("live_reports") != live_reports
+    recent_availability_changed = bool(previous_snapshot.get("recent_captured_at_utc")) != bool(recent_at)
+    capture_snapshot = (live_at or recent_at) and (
+        reports_changed or new_local_day or heartbeat_due or live_changed or live_reports
+        or recent_availability_changed
+    )
     if capture_snapshot:
         LATEST_PATH.write_text(json.dumps(snapshot, indent=2, sort_keys=True) + "\n", encoding="utf-8")
         daily_snapshot_path = ARCHIVE_DIR / f"{local_date}.jsonl"
@@ -403,46 +457,48 @@ def main() -> int:
             handle.write(json.dumps(snapshot, sort_keys=True) + "\n")
 
     changed_dates: set[str] = set()
-    for report in recent_reports:
-        date_value, changed = merge_catalog_event(
-            report, run_iso=run_iso, active_ids=active_ids, fallback_date=local_date
-        )
-        if changed:
-            changed_dates.add(date_value)
-
-    historic_count = 0
-    if historic_sync_due(run_time):
-        historic_features = fetch_layer(HISTORIC_LAYER_ID)
-        historic_reports = deduplicate_reports(
-            [normalize_feature(feature, HISTORIC_LAYER_ID) for feature in historic_features]
-        )
-        cutoff = run_time.astimezone(LOCAL_ZONE) - timedelta(days=HISTORIC_LOOKBACK_DAYS)
-        for report in historic_reports:
-            when = parse_local_datetime(report.get("event_time_local"))
-            if when and when < cutoff:
-                continue
+    for collected, observed_at in ((live_reports, live_at), (recent_reports, recent_at)):
+        for report in collected or []:
             date_value, changed = merge_catalog_event(
-                report, run_iso=run_iso, active_ids=active_ids, fallback_date=local_date
+                report, run_iso=observed_at, fallback_date=local_date
             )
             if changed:
                 changed_dates.add(date_value)
-            historic_count += 1
-        HISTORIC_STATE_PATH.write_text(json.dumps({
-            "last_success_utc": run_iso,
-            "service_url": SERVICE_URL,
-            "layer_id": HISTORIC_LAYER_ID,
-            "records_considered": historic_count,
-            "lookback_days": HISTORIC_LOOKBACK_DAYS,
-        }, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    if live_at:
+        changed_dates.update(record_live_absences(live_reports, live_at))
+
+    historic_count = 0
+    historic_at = None
+    if historic_sync_due(run_time):
+        historic_reports, historic_at = poll(HISTORIC_LAYER_ID)
+        if historic_at:
+            cutoff = run_time.astimezone(LOCAL_ZONE) - timedelta(days=HISTORIC_LOOKBACK_DAYS)
+            for report in historic_reports:
+                when = parse_local_datetime(report.get("event_time_local"))
+                if when and when < cutoff:
+                    continue
+                date_value, changed = merge_catalog_event(
+                    report, run_iso=historic_at, fallback_date=local_date
+                )
+                if changed:
+                    changed_dates.add(date_value)
+                historic_count += 1
+            HISTORIC_STATE_PATH.write_text(json.dumps({
+                "last_success_utc": historic_at,
+                "service_url": SERVICE_URL,
+                "layer_id": HISTORIC_LAYER_ID,
+                "records_considered": historic_count,
+                "lookback_days": HISTORIC_LOOKBACK_DAYS,
+            }, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
     rebuild_index()
     snapshot_status = "captured" if capture_snapshot else "unchanged; raw snapshot skipped"
-    print(f"Live 21F records: {len(live_reports)}")
-    print(f"Recent 24-hour records: {len(recent_reports)}; raw snapshot {snapshot_status}")
+    print(f"Live 21F records: {len(live_reports) if live_reports is not None else 'unavailable'}")
+    print(f"Recent 24-hour records: {len(recent_reports) if recent_reports is not None else 'unavailable'}; raw snapshot {snapshot_status}")
     if historic_count:
         print(f"Historic sync considered {historic_count} recent records")
     print(f"Event catalogs changed for {len(changed_dates)} date(s)")
-    return 0
+    return 0 if live_at or recent_at or historic_at else 1
 
 
 if __name__ == "__main__":

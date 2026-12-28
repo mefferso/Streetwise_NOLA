@@ -40,3 +40,11 @@ python scripts/archive_hyfi.py --directory /path/to/test/archive
 python -m unittest discover -s tests
 node --test tests/test_hyfi.mjs
 ```
+
+## Historical playback
+
+Select a CAD archive date, enable the Hyfi layer, and move **Hyfi playback time** through the selected Central-time day. CAD shows the full selected day. The slider sets the time for Hyfi markers and all four hydrograph periods. Spring and fall clock changes produce 23- and 25-hour playback days, respectively. Legacy sensor times that are ambiguous during the repeated hour are treated as untimed.
+
+Playback uses the most recent eligible archived observation per site. Both its observation time and its actual archive capture time must be at or before the selected time. This preserves the delay before a reading became available in our archive. Untimed site records can show site status with observation time unavailable. Old observations remain visibly stale, days with no captures are labeled, and the browser never fills gaps from the live feed. The December 22, 2026 event predates Hyfi collection.
+
+The collector maintains `data/hyfi/index.json` from the JSONL partitions so playback can find earlier site observations without downloading every day. To rebuild that index from retained data, run `python scripts/archive_hyfi.py --index-only`.

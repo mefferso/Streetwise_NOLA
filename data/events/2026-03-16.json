@@ -4,7 +4,6 @@
   "event_count": 2,
   "events": [
     {
-      "active": false,
       "address": "9648 OLD GENTILLY RD",
       "attributes": {
         "Address": "9648 OLD GENTILLY RD",
@@ -24,20 +23,23 @@
       },
       "event_id": "incident-20260316-015210",
       "event_time_local": "2026-03-16T03:41:43-05:00",
-      "first_seen_utc": "2026-03-16T03:41:43-05:00",
       "incident": "015210",
-      "last_seen_utc": "2026-03-16T03:41:43-05:00",
       "lat": 30.013021640000034,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -89.97348297999997,
       "object_id": 2891,
-      "observations": 1,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-09-11T18:26:57.567117Z"
+        }
+      },
       "time_create": 1773632503000,
       "time_create_utc": 1773650503000,
       "title": "FLOOD EVENT"
     },
     {
-      "active": false,
       "address": "FRANKLIN AV (3S04) / LAKESHORE DR",
       "attributes": {
         "Address": "FRANKLIN AV (3S04) / LAKESHORE DR",
@@ -57,14 +59,18 @@
       },
       "event_id": "incident-20260316-015207",
       "event_time_local": "2026-03-16T03:39:06-05:00",
-      "first_seen_utc": "2026-03-16T03:39:06-05:00",
       "incident": "015207",
-      "last_seen_utc": "2026-03-16T03:39:06-05:00",
       "lat": 30.034158000000048,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -90.05288841999999,
       "object_id": 2890,
-      "observations": 1,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-09-11T18:26:57.567117Z"
+        }
+      },
       "time_create": 1773632346000,
       "time_create_utc": 1773650346000,
       "title": "FLOOD EVENT"

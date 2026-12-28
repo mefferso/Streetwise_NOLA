@@ -4,7 +4,6 @@
   "event_count": 1,
   "events": [
     {
-      "active": false,
       "address": "KABEL DR (4D01) / MACARTHUR BLVD",
       "attributes": {
         "Address": "KABEL DR (4D01) / MACARTHUR BLVD",
@@ -24,14 +23,18 @@
       },
       "event_id": "incident-20260707-007120",
       "event_time_local": "2026-07-07T17:11:19-05:00",
-      "first_seen_utc": "2026-07-07T17:11:19-05:00",
       "incident": "007120",
-      "last_seen_utc": "2026-07-07T17:11:19-05:00",
       "lat": 29.923758460000045,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -90.00808591999998,
       "object_id": 2870,
-      "observations": 86,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-09-11T18:26:57.567117Z"
+        }
+      },
       "time_create": 1783444279000,
       "time_create_utc": 1783462279000,
       "title": "TO GENERAL DE GAULLE"
