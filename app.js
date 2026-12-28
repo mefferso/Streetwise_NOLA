@@ -25,6 +25,10 @@ const map = L.map('map', {
   preferCanvas: true,
 }).setView([29.9511, -90.0715], 12);
 
+/* Historical markers are independent of both today's gauges and the 21F layer.
+ * Never represent approximate landmark positions as precise dispatch geometry. */
+const extraArchiveMarkers = L.featureGroup().addTo(map);
+
 L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
   maxZoom: 20,
   attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
@@ -530,9 +534,6 @@ async function loadVerifiedStreetwiseArchive(date) {
   }
 }
 
-/* Historical markers are independent of both today's gauges and the 21F layer.
- * Never represent approximate landmark positions as precise dispatch geometry. */
-const extraArchiveMarkers = L.layerGroup().addTo(map);
 function clearExtraArchiveMarkers() {
   extraArchiveMarkers.clearLayers();
 }
