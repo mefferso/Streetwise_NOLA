@@ -43,6 +43,17 @@
       <section class="panel">
         <h2>Layer</h2>
         <div id="layerControls" class="layer-controls"></div>
+        <div id="hyfiControls" class="hyfi-controls" hidden>
+          <label class="layer-row">
+            <input type="checkbox" id="showHyfi" />
+            <span class="layer-name">Hyfi flood sensors</span>
+            <span id="hyfiCount" class="layer-count">—</span>
+          </label>
+          <div id="hyfiHealth" class="updated-line" aria-live="polite">Checking City Hyfi feed…</div>
+          <div id="hyfiLegend" class="hyfi-legend" hidden>
+            <div class="hyfi-source"><a id="hyfiSource" href="https://eocgis.nola.gov/server/rest/services/HYFI/MapServer/0">City Hyfi feed</a> · Depth and units unverified</div>
+          </div>
+        </div>
       </section>
 
       <section class="panel" id="supplementalPanel">
@@ -116,5 +127,6 @@
   <script src="streetwise-source-shim.js"></script>
   <script src="app.js"></script>
   <script src="supplemental.js"></script>
+  <script type="module" src="hyfi.mjs"></script>
 </body>
 </html>

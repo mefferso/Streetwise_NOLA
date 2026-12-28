@@ -1,0 +1,71 @@
+name: Hyfi observations
+
+on:
+  schedule:
+    - cron: '7,17,27,37,47,57 * * * *'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/hyfi.yml'
+      - 'scripts/archive_hyfi.py'
+      - 'tests/**'
+      - 'hyfi*.mjs'
+      - 'app.js'
+      - 'index.html'
+      - 'style.css'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - run: python -m unittest discover -s tests
+      - run: node --test tests/test_hyfi.mjs
+      - run: python scripts/archive_hyfi.py --check
+
+  archive:
+    if: github.ref_name == github.event.repository.default_branch && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    concurrency:
+      group: streetwise-hyfi-archive
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Collect Hyfi observations
+        run: python scripts/archive_hyfi.py
+      - name: Save new observations
+        shell: bash
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          if [[ -z "$(git status --porcelain data/hyfi)" ]]; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/hyfi
+          git commit -m "Archive Hyfi observations"
+          for attempt in 1 2 3; do
+            git pull --rebase origin "$DEFAULT_BRANCH"
+            if git push; then
+              exit 0
+            fi
+          done
+          exit 1

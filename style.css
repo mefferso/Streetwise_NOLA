@@ -396,6 +396,76 @@ button:hover {
   color: #ffb4b4;
 }
 
+.hyfi-controls {
+  margin-top: 8px;
+}
+
+.hyfi-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.hyfi-legend[hidden],
+.hyfi-axis[hidden] {
+  display: none;
+}
+
+.hyfi-source {
+  flex-basis: 100%;
+}
+
+.hyfi-source a {
+  color: #64d9dc;
+}
+
+.hyfi-legend i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 4px;
+  border: 1px solid var(--hyfi-color);
+  border-radius: 50%;
+  background: var(--hyfi-color);
+}
+
+.hyfi-legend .hyfi-dashed {
+  border-style: dashed;
+  background: transparent;
+}
+
+.hyfi-legend .hyfi-hollow {
+  background: transparent;
+}
+
+.hyfi-popup {
+  width: min(265px, 56vw);
+  font-size: 13px;
+}
+
+.hyfi-period {
+  display: block;
+  margin: 8px 0 4px;
+}
+
+.hyfi-period select {
+  margin-left: 6px;
+}
+
+.hyfi-popup canvas {
+  width: 100%;
+  height: 90px;
+}
+
+.hyfi-axis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+}
+
 @media (max-width: 900px) {
   body {
     overflow: auto;
