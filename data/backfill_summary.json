@@ -1,15 +1,17 @@
 {
-  "date_count_changed": 1,
+  "date_count_changed": 3,
   "dates_changed": [
-    "2026-09-04"
+    "2026-09-19",
+    "2026-10-02",
+    "2026-10-03"
   ],
-  "records_backfilled_or_checked": 1,
+  "records_backfilled_or_checked": 70,
   "records_skipped_before_start": 2993,
   "records_skipped_without_time": 0,
-  "run_time_utc": "2026-09-11T15:10:05.522564Z",
+  "run_time_utc": "2026-12-28T19:38:41.342783Z",
   "service_url": "https://eocgis.nola.gov:6443/arcgis/rest/services/Rainwater/Flooding/MapServer",
-  "source_feature_count": 3484,
+  "source_feature_count": 3554,
   "source_layer": 3,
-  "source_unique_event_count": 2994,
+  "source_unique_event_count": 3063,
   "start_date_local": "2026-07-12"
 }

@@ -10,7 +10,7 @@
         "Agency": "POLICE",
         "Beat": "4I02",
         "CommonName": "BLK OF",
-        "ESRI_OID": 2490,
+        "ESRI_OID": 2195,
         "Incident": "019709",
         "MapX": -90.02465653,
         "MapY": 29.93080712,
@@ -28,7 +28,7 @@
       "live_absent_by_utc": null,
       "live_observation_count": 0,
       "lon": -90.02465652999996,
-      "object_id": 2490,
+      "object_id": 2195,
       "source_layer": 3,
       "sources": {
         "3": {
@@ -40,6 +40,6 @@
       "title": "BLK OF"
     }
   ],
-  "last_archive_run_utc": "2026-12-28T02:08:00.308179Z",
+  "last_archive_run_utc": "2026-12-28T19:38:41.342783Z",
   "timezone": "America/Chicago"
 }
