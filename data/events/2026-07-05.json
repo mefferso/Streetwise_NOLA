@@ -4,7 +4,6 @@
   "event_count": 2,
   "events": [
     {
-      "active": false,
       "address": "S CLAIBORNE AV (1G01) / PERDIDO ST",
       "attributes": {
         "Address": "S CLAIBORNE AV (1G01) / PERDIDO ST",
@@ -24,20 +23,23 @@
       },
       "event_id": "incident-20260705-004962",
       "event_time_local": "2026-07-05T16:23:30-05:00",
-      "first_seen_utc": "2026-07-05T16:23:30-05:00",
       "incident": "004962",
-      "last_seen_utc": "2026-07-05T16:23:30-05:00",
       "lat": 29.95477167000007,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -90.08197840999998,
       "object_id": 233,
-      "observations": 86,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-09-11T18:26:57.567117Z"
+        }
+      },
       "time_create": 1783268610000,
       "time_create_utc": 1783286610000,
       "title": "FLOOD EVENT"
     },
     {
-      "active": false,
       "address": "ULLOA ST / S CARROLLTON AV (1L04)",
       "attributes": {
         "Address": "ULLOA ST / S CARROLLTON AV (1L04)",
@@ -57,14 +59,18 @@
       },
       "event_id": "incident-20260705-004955",
       "event_time_local": "2026-07-05T16:15:14-05:00",
-      "first_seen_utc": "2026-07-05T16:15:14-05:00",
       "incident": "004955",
-      "last_seen_utc": "2026-07-05T16:15:14-05:00",
       "lat": 29.969690150000076,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -90.10560695999999,
       "object_id": 155,
-      "observations": 86,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-09-11T18:26:57.567117Z"
+        }
+      },
       "time_create": 1783268114000,
       "time_create_utc": 1783286114000,
       "title": "FLOOD EVENT"

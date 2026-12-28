@@ -4,7 +4,6 @@
   "event_count": 1,
   "events": [
     {
-      "active": false,
       "address": "CURRAN BLVD / BENSON ST",
       "attributes": {
         "Address": "CURRAN BLVD / BENSON ST",
@@ -24,14 +23,18 @@
       },
       "event_id": "incident-20260525-025324",
       "event_time_local": "2026-05-25T10:06:28-05:00",
-      "first_seen_utc": "2026-05-25T10:06:28-05:00",
       "incident": "025324",
-      "last_seen_utc": "2026-05-25T10:06:28-05:00",
       "lat": 30.040440130000036,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -89.99475196999998,
       "object_id": 2866,
-      "observations": 64,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-09-11T18:26:57.567117Z"
+        }
+      },
       "time_create": 1779703588000,
       "time_create_utc": 1779721588000,
       "title": "FLOOD EVENT"

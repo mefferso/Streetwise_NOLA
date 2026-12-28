@@ -4,7 +4,6 @@
   "event_count": 1,
   "events": [
     {
-      "active": false,
       "address": "2800 ESPLANADE AV",
       "attributes": {
         "Address": "2800 ESPLANADE AV",
@@ -24,14 +23,18 @@
       },
       "event_id": "incident-20260904-003630",
       "event_time_local": "2026-09-04T09:35:03-05:00",
-      "first_seen_utc": "2026-09-04T09:35:03-05:00",
       "incident": "003630",
-      "last_seen_utc": "2026-09-04T09:35:03-05:00",
       "lat": 29.977682730000026,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -90.08095516999998,
       "object_id": 2908,
-      "observations": 87,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-09-11T15:10:05.522564Z"
+        }
+      },
       "time_create": 1788514503000,
       "time_create_utc": 1788532503000,
       "title": "CC'S COFFEE"

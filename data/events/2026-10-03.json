@@ -4,7 +4,6 @@
   "event_count": 27,
   "events": [
     {
-      "active": false,
       "address": "EAGLE ST / OAK ST",
       "attributes": {
         "Address": "EAGLE ST / OAK ST",
@@ -24,20 +23,23 @@
       },
       "event_id": "incident-20261003-002861",
       "event_time_local": "2026-10-03T17:18:50-05:00",
-      "first_seen_utc": "2026-10-03T17:18:50-05:00",
       "incident": "002861",
-      "last_seen_utc": "2026-10-03T17:18:50-05:00",
       "lat": 29.95206814000005,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -90.13560039999999,
       "object_id": 2932,
-      "observations": 65,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-10-04T19:16:30.382260Z"
+        }
+      },
       "time_create": 1791047930000,
       "time_create_utc": 1791065930000,
       "title": "FLOOD EVENT"
     },
     {
-      "active": false,
       "address": "S DERBIGNY ST / ERATO ST",
       "attributes": {
         "Address": "S DERBIGNY ST / ERATO ST",
@@ -57,20 +59,23 @@
       },
       "event_id": "incident-20261003-002856",
       "event_time_local": "2026-10-03T17:15:16-05:00",
-      "first_seen_utc": "2026-10-03T17:15:16-05:00",
       "incident": "002856",
-      "last_seen_utc": "2026-10-03T17:15:16-05:00",
       "lat": 29.948346300000026,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -90.08841565999995,
       "object_id": 2931,
-      "observations": 65,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-10-04T19:16:30.382260Z"
+        }
+      },
       "time_create": 1791047716000,
       "time_create_utc": 1791065716000,
       "title": "FLOOD EVENT"
     },
     {
-      "active": false,
       "address": "ROYAL ST / TOULOUSE ST",
       "attributes": {
         "Address": "ROYAL ST / TOULOUSE ST",
@@ -90,20 +95,23 @@
       },
       "event_id": "incident-20261003-002845",
       "event_time_local": "2026-10-03T17:03:32-05:00",
-      "first_seen_utc": "2026-10-03T17:03:32-05:00",
       "incident": "002845",
-      "last_seen_utc": "2026-10-03T17:03:32-05:00",
       "lat": 29.957221710000056,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -90.06546412999995,
       "object_id": 2930,
-      "observations": 65,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-10-04T19:16:30.382260Z"
+        }
+      },
       "time_create": 1791047012000,
       "time_create_utc": 1791065012000,
       "title": "FLOOD EVENT"
     },
     {
-      "active": false,
       "address": "ESPLANADE AV (8E03) / FRENCHMEN ST",
       "attributes": {
         "Address": "ESPLANADE AV (8E03) / FRENCHMEN ST",
@@ -123,20 +131,23 @@
       },
       "event_id": "incident-20261003-002843",
       "event_time_local": "2026-10-03T17:02:42-05:00",
-      "first_seen_utc": "2026-10-03T17:02:42-05:00",
       "incident": "002843",
-      "last_seen_utc": "2026-10-03T17:02:42-05:00",
       "lat": 29.96176224000004,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -90.05771053999996,
       "object_id": 2929,
-      "observations": 65,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-10-04T19:16:30.382260Z"
+        }
+      },
       "time_create": 1791046962000,
       "time_create_utc": 1791064962000,
       "title": "FLOOD EVENT"
     },
     {
-      "active": false,
       "address": "DAUPHINE ST / TOULOUSE ST",
       "attributes": {
         "Address": "DAUPHINE ST / TOULOUSE ST",
@@ -156,20 +167,23 @@
       },
       "event_id": "incident-20261003-002842",
       "event_time_local": "2026-10-03T17:02:29-05:00",
-      "first_seen_utc": "2026-10-03T17:02:29-05:00",
       "incident": "002842",
-      "last_seen_utc": "2026-10-03T17:02:29-05:00",
       "lat": 29.95842145000006,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -90.06725724999995,
       "object_id": 249,
-      "observations": 65,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-10-04T19:16:30.382260Z"
+        }
+      },
       "time_create": 1791046949000,
       "time_create_utc": 1791064949000,
       "title": "FLOOD EVENT"
     },
     {
-      "active": false,
       "address": "ROYAL ST / ESPLANADE AV (8E05)",
       "attributes": {
         "Address": "ROYAL ST / ESPLANADE AV (8E05)",
@@ -189,20 +203,23 @@
       },
       "event_id": "incident-20261003-002841",
       "event_time_local": "2026-10-03T17:02:14-05:00",
-      "first_seen_utc": "2026-10-03T17:02:14-05:00",
       "incident": "002841",
-      "last_seen_utc": "2026-10-03T17:02:14-05:00",
       "lat": 29.963331520000054,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -90.05997640999999,
       "object_id": 2928,
-      "observations": 65,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-10-04T19:16:30.382260Z"
+        }
+      },
       "time_create": 1791046934000,
       "time_create_utc": 1791064934000,
       "title": "FLOOD EVENT"
     },
     {
-      "active": false,
       "address": "ROYAL ST / IBERVILLE ST",
       "attributes": {
         "Address": "ROYAL ST / IBERVILLE ST",
@@ -222,20 +239,23 @@
       },
       "event_id": "incident-20261003-002840",
       "event_time_local": "2026-10-03T17:01:51-05:00",
-      "first_seen_utc": "2026-10-03T17:01:51-05:00",
       "incident": "002840",
-      "last_seen_utc": "2026-10-03T17:01:51-05:00",
       "lat": 29.954100940000046,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -90.06825097999996,
       "object_id": 2927,
-      "observations": 65,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-10-04T19:16:30.382260Z"
+        }
+      },
       "time_create": 1791046911000,
       "time_create_utc": 1791064911000,
       "title": "FLOOD EVENT"
     },
     {
-      "active": false,
       "address": "DAUPHINE ST (8E02) / ESPLANADE AV",
       "attributes": {
         "Address": "DAUPHINE ST (8E02) / ESPLANADE AV",
@@ -255,20 +275,23 @@
       },
       "event_id": "incident-20261003-002835",
       "event_time_local": "2026-10-03T16:58:05-05:00",
-      "first_seen_utc": "2026-10-03T16:58:05-05:00",
       "incident": "002835",
-      "last_seen_utc": "2026-10-03T16:58:05-05:00",
       "lat": 29.964567870000053,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -90.06179181999994,
       "object_id": 2926,
-      "observations": 65,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-10-04T19:16:30.382260Z"
+        }
+      },
       "time_create": 1791046685000,
       "time_create_utc": 1791064685000,
       "title": "FLOOD EVENT"
     },
     {
-      "active": false,
       "address": "2100 ROYAL ST",
       "attributes": {
         "Address": "2100 ROYAL ST",
@@ -288,20 +311,23 @@
       },
       "event_id": "incident-20261003-002834",
       "event_time_local": "2026-10-03T16:57:29-05:00",
-      "first_seen_utc": "2026-10-03T16:57:29-05:00",
       "incident": "002834",
-      "last_seen_utc": "2026-10-03T16:57:29-05:00",
       "lat": 29.96439520000007,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -90.05776274999994,
       "object_id": 2925,
-      "observations": 65,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-10-04T19:16:30.382260Z"
+        }
+      },
       "time_create": 1791046649000,
       "time_create_utc": 1791064649000,
       "title": "FLOOD EVENT"
     },
     {
-      "active": false,
       "address": "2100 DAUPHINE ST",
       "attributes": {
         "Address": "2100 DAUPHINE ST",
@@ -321,20 +347,23 @@
       },
       "event_id": "incident-20261003-002832",
       "event_time_local": "2026-10-03T16:56:42-05:00",
-      "first_seen_utc": "2026-10-03T16:56:42-05:00",
       "incident": "002832",
-      "last_seen_utc": "2026-10-03T16:56:42-05:00",
       "lat": 29.96538466000004,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -90.05784379999994,
       "object_id": 2924,
-      "observations": 65,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-10-04T19:16:30.382260Z"
+        }
+      },
       "time_create": 1791046602000,
       "time_create_utc": 1791064602000,
       "title": "FLOOD EVENT"
     },
     {
-      "active": false,
       "address": "ST CLAUDE BRIDGE EASTBOUND",
       "attributes": {
         "Address": "ST CLAUDE BRIDGE EASTBOUND",
@@ -354,20 +383,23 @@
       },
       "event_id": "incident-20261003-002830",
       "event_time_local": "2026-10-03T16:56:11-05:00",
-      "first_seen_utc": "2026-10-03T16:56:11-05:00",
       "incident": "002830",
-      "last_seen_utc": "2026-10-03T16:56:11-05:00",
       "lat": 29.963875090000045,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -90.02764981999997,
       "object_id": 2923,
-      "observations": 65,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-10-04T19:16:30.382260Z"
+        }
+      },
       "time_create": 1791046571000,
       "time_create_utc": 1791064571000,
       "title": "ST CLAUDE AV BRIDGE EAST"
     },
     {
-      "active": false,
       "address": "PORT ST / URQUHART ST",
       "attributes": {
         "Address": "PORT ST / URQUHART ST",
@@ -387,20 +419,23 @@
       },
       "event_id": "incident-20261003-002828",
       "event_time_local": "2026-10-03T16:55:19-05:00",
-      "first_seen_utc": "2026-10-03T16:55:19-05:00",
       "incident": "002828",
-      "last_seen_utc": "2026-10-03T16:55:19-05:00",
       "lat": 29.970704670000032,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -90.04859187999995,
       "object_id": 2922,
-      "observations": 65,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-10-04T19:16:30.382260Z"
+        }
+      },
       "time_create": 1791046519000,
       "time_create_utc": 1791064519000,
       "title": "FLOOD EVENT"
     },
     {
-      "active": false,
       "address": "CHARTRES ST / HOMER PLESSY WAY",
       "attributes": {
         "Address": "CHARTRES ST / HOMER PLESSY WAY",
@@ -420,20 +455,23 @@
       },
       "event_id": "incident-20261003-002827",
       "event_time_local": "2026-10-03T16:54:45-05:00",
-      "first_seen_utc": "2026-10-03T16:54:45-05:00",
       "incident": "002827",
-      "last_seen_utc": "2026-10-03T16:54:45-05:00",
       "lat": 29.96318316000003,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -90.04868421999998,
       "object_id": 2921,
-      "observations": 65,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-10-04T19:16:30.382260Z"
+        }
+      },
       "time_create": 1791046485000,
       "time_create_utc": 1791064485000,
       "title": "FLOOD EVENT"
     },
     {
-      "active": false,
       "address": "600 COMMON ST",
       "attributes": {
         "Address": "600 COMMON ST",
@@ -453,20 +491,23 @@
       },
       "event_id": "incident-20261003-002816",
       "event_time_local": "2026-10-03T16:44:32-05:00",
-      "first_seen_utc": "2026-10-03T16:44:32-05:00",
       "incident": "002816",
-      "last_seen_utc": "2026-10-03T16:44:32-05:00",
       "lat": 29.951603410000075,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -90.06874905999996,
       "object_id": 2920,
-      "observations": 65,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-10-04T19:16:30.382260Z"
+        }
+      },
       "time_create": 1791045872000,
       "time_create_utc": 1791063872000,
       "title": "FLOOD EVENT"
     },
     {
-      "active": false,
       "address": "S CLAIBORNE AV (8J02) / PERDIDO ST",
       "attributes": {
         "Address": "S CLAIBORNE AV (8J02) / PERDIDO ST",
@@ -486,20 +527,23 @@
       },
       "event_id": "incident-20261003-002629",
       "event_time_local": "2026-10-03T12:41:05-05:00",
-      "first_seen_utc": "2026-10-03T12:41:05-05:00",
       "incident": "002629",
-      "last_seen_utc": "2026-10-03T12:41:05-05:00",
       "lat": 29.95457532000006,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -90.08152583999998,
       "object_id": 2919,
-      "observations": 65,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-10-04T19:16:30.382260Z"
+        }
+      },
       "time_create": 1791031265000,
       "time_create_utc": 1791049265000,
       "title": "FLOOD EVENT"
     },
     {
-      "active": false,
       "address": "2100 ROYAL ST",
       "attributes": {
         "Address": "2100 ROYAL ST",
@@ -519,20 +563,23 @@
       },
       "event_id": "incident-20261003-002625",
       "event_time_local": "2026-10-03T12:39:30-05:00",
-      "first_seen_utc": "2026-10-03T12:39:30-05:00",
       "incident": "002625",
-      "last_seen_utc": "2026-10-03T12:39:30-05:00",
       "lat": 29.96439520000007,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -90.05776274999994,
       "object_id": 2918,
-      "observations": 65,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-10-04T19:16:30.382260Z"
+        }
+      },
       "time_create": 1791031170000,
       "time_create_utc": 1791049170000,
       "title": "FLOOD EVENT"
     },
     {
-      "active": false,
       "address": "DAUPHINE ST (8E02) / ESPLANADE AV",
       "attributes": {
         "Address": "DAUPHINE ST (8E02) / ESPLANADE AV",
@@ -552,20 +599,23 @@
       },
       "event_id": "incident-20261003-002623",
       "event_time_local": "2026-10-03T12:39:07-05:00",
-      "first_seen_utc": "2026-10-03T12:39:07-05:00",
       "incident": "002623",
-      "last_seen_utc": "2026-10-03T12:39:07-05:00",
       "lat": 29.964567870000053,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -90.06179181999994,
       "object_id": 2917,
-      "observations": 65,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-10-04T19:16:30.382260Z"
+        }
+      },
       "time_create": 1791031147000,
       "time_create_utc": 1791049147000,
       "title": "FLOOD EVENT"
     },
     {
-      "active": false,
       "address": "ROYAL ST / ESPLANADE AV (8E05)",
       "attributes": {
         "Address": "ROYAL ST / ESPLANADE AV (8E05)",
@@ -585,20 +635,23 @@
       },
       "event_id": "incident-20261003-002605",
       "event_time_local": "2026-10-03T12:14:30-05:00",
-      "first_seen_utc": "2026-10-03T12:14:30-05:00",
       "incident": "002605",
-      "last_seen_utc": "2026-10-03T12:14:30-05:00",
       "lat": 29.963331520000054,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -90.05997640999999,
       "object_id": 755,
-      "observations": 65,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-10-04T19:16:30.382260Z"
+        }
+      },
       "time_create": 1791029670000,
       "time_create_utc": 1791047670000,
       "title": "FLOOD EVENT"
     },
     {
-      "active": false,
       "address": "BOURBON ST / ST PETER ST",
       "attributes": {
         "Address": "BOURBON ST / ST PETER ST",
@@ -618,20 +671,23 @@
       },
       "event_id": "incident-20261003-002603",
       "event_time_local": "2026-10-03T12:13:25-05:00",
-      "first_seen_utc": "2026-10-03T12:13:25-05:00",
       "incident": "002603",
-      "last_seen_utc": "2026-10-03T12:13:25-05:00",
       "lat": 29.958602230000054,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -90.06566319999996,
       "object_id": 2916,
-      "observations": 65,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-10-04T19:16:30.382260Z"
+        }
+      },
       "time_create": 1791029605000,
       "time_create_utc": 1791047605000,
       "title": "FLOOD EVENT"
     },
     {
-      "active": false,
       "address": "BURGUNDY ST / ST PETER ST",
       "attributes": {
         "Address": "BURGUNDY ST / ST PETER ST",
@@ -651,20 +707,23 @@
       },
       "event_id": "incident-20261003-002601",
       "event_time_local": "2026-10-03T12:10:57-05:00",
-      "first_seen_utc": "2026-10-03T12:10:57-05:00",
       "incident": "002601",
-      "last_seen_utc": "2026-10-03T12:10:57-05:00",
       "lat": 29.959809550000045,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -90.06746500999998,
       "object_id": 2915,
-      "observations": 65,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-10-04T19:16:30.382260Z"
+        }
+      },
       "time_create": 1791029457000,
       "time_create_utc": 1791047457000,
       "title": "FLOOD EVENT"
     },
     {
-      "active": false,
       "address": "BURGUNDY ST / BIENVILLE ST",
       "attributes": {
         "Address": "BURGUNDY ST / BIENVILLE ST",
@@ -684,20 +743,23 @@
       },
       "event_id": "incident-20261003-002599",
       "event_time_local": "2026-10-03T12:10:28-05:00",
-      "first_seen_utc": "2026-10-03T12:10:28-05:00",
       "incident": "002599",
-      "last_seen_utc": "2026-10-03T12:10:28-05:00",
       "lat": 29.956693290000032,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -90.07024720999999,
       "object_id": 2914,
-      "observations": 65,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-10-04T19:16:30.382260Z"
+        }
+      },
       "time_create": 1791029428000,
       "time_create_utc": 1791047428000,
       "title": "FLOOD EVENT"
     },
     {
-      "active": false,
       "address": "N BROAD ST / A P TUREAUD AV (3X03)",
       "attributes": {
         "Address": "N BROAD ST / A P TUREAUD AV (3X03)",
@@ -717,20 +779,23 @@
       },
       "event_id": "incident-20261003-002598",
       "event_time_local": "2026-10-03T12:09:43-05:00",
-      "first_seen_utc": "2026-10-03T12:09:43-05:00",
       "incident": "002598",
-      "last_seen_utc": "2026-10-03T12:09:43-05:00",
       "lat": 29.987624570000037,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -90.06800867999999,
       "object_id": 2913,
-      "observations": 65,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-10-04T19:16:30.382260Z"
+        }
+      },
       "time_create": 1791029383000,
       "time_create_utc": 1791047383000,
       "title": "UNDER THE OVERPASS"
     },
     {
-      "active": false,
       "address": "2100 BLK DAUPHINE ST",
       "attributes": {
         "Address": "2100 BLK DAUPHINE ST",
@@ -750,20 +815,23 @@
       },
       "event_id": "incident-20261003-002596",
       "event_time_local": "2026-10-03T12:04:14-05:00",
-      "first_seen_utc": "2026-10-03T12:04:14-05:00",
       "incident": "002596",
-      "last_seen_utc": "2026-10-03T12:04:14-05:00",
       "lat": 29.965535370000055,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -90.05732736999994,
       "object_id": 2912,
-      "observations": 65,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-10-04T19:16:30.382260Z"
+        }
+      },
       "time_create": 1791029054000,
       "time_create_utc": 1791047054000,
       "title": "FLOOD EVENT"
     },
     {
-      "active": false,
       "address": "DAUPHINE ST / IBERVILLE ST",
       "attributes": {
         "Address": "DAUPHINE ST / IBERVILLE ST",
@@ -783,20 +851,23 @@
       },
       "event_id": "incident-20261003-002593",
       "event_time_local": "2026-10-03T12:03:16-05:00",
-      "first_seen_utc": "2026-10-03T12:03:16-05:00",
       "incident": "002593",
-      "last_seen_utc": "2026-10-03T12:03:16-05:00",
       "lat": 29.955309690000036,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -90.07003884999995,
       "object_id": 2725,
-      "observations": 65,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-10-04T19:16:30.382260Z"
+        }
+      },
       "time_create": 1791028996000,
       "time_create_utc": 1791046996000,
       "title": "FLOOD EVENT"
     },
     {
-      "active": false,
       "address": "2900 EARHART BLVD",
       "attributes": {
         "Address": "2900 EARHART BLVD",
@@ -816,20 +887,23 @@
       },
       "event_id": "incident-20261003-002588",
       "event_time_local": "2026-10-03T11:59:33-05:00",
-      "first_seen_utc": "2026-10-03T11:59:33-05:00",
       "incident": "002588",
-      "last_seen_utc": "2026-10-03T11:59:33-05:00",
       "lat": 29.94937089000007,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -90.08666745999994,
       "object_id": 765,
-      "observations": 65,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-10-04T19:16:30.382260Z"
+        }
+      },
       "time_create": 1791028773000,
       "time_create_utc": 1791046773000,
       "title": "FLOOD EVENT"
     },
     {
-      "active": false,
       "address": "ST CHARLES AV / ERATO ST (6E04)",
       "attributes": {
         "Address": "ST CHARLES AV / ERATO ST (6E04)",
@@ -849,20 +923,23 @@
       },
       "event_id": "incident-20261003-002579",
       "event_time_local": "2026-10-03T11:54:17-05:00",
-      "first_seen_utc": "2026-10-03T11:54:17-05:00",
       "incident": "002579",
-      "last_seen_utc": "2026-10-03T11:54:17-05:00",
       "lat": 29.940441040000053,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -90.07435510999994,
       "object_id": 2911,
-      "observations": 65,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-10-04T19:16:30.382260Z"
+        }
+      },
       "time_create": 1791028457000,
       "time_create_utc": 1791046457000,
       "title": "FLOOD EVENT"
     },
     {
-      "active": false,
       "address": "POYDRAS ST / LA SALLE ST",
       "attributes": {
         "Address": "POYDRAS ST / LA SALLE ST",
@@ -882,14 +959,18 @@
       },
       "event_id": "incident-20261003-002573",
       "event_time_local": "2026-10-03T11:44:09-05:00",
-      "first_seen_utc": "2026-10-03T11:44:09-05:00",
       "incident": "002573",
-      "last_seen_utc": "2026-10-03T11:44:09-05:00",
       "lat": 29.951822250000077,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -90.07832544999997,
       "object_id": 2910,
-      "observations": 65,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-10-04T19:16:30.382260Z"
+        }
+      },
       "time_create": 1791027849000,
       "time_create_utc": 1791045849000,
       "title": "FLOOD EVENT"

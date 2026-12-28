@@ -4,7 +4,6 @@
   "event_count": 1,
   "events": [
     {
-      "active": false,
       "address": "118 CITY PARK AV",
       "attributes": {
         "Address": "118 CITY PARK AV",
@@ -24,14 +23,18 @@
       },
       "event_id": "incident-20260617-016871",
       "event_time_local": "2026-06-17T09:24:13-05:00",
-      "first_seen_utc": "2026-06-17T09:24:13-05:00",
       "incident": "016871",
-      "last_seen_utc": "2026-06-17T09:24:13-05:00",
       "lat": 29.980536990000076,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -90.11225638999997,
       "object_id": 2867,
-      "observations": 74,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-09-11T18:26:57.567117Z"
+        }
+      },
       "time_create": 1781688253000,
       "time_create_utc": 1781706253000,
       "title": "911 CENTER"

@@ -4,7 +4,6 @@
   "event_count": 1,
   "events": [
     {
-      "active": false,
       "address": "1000 BLK IBERVILLE ST",
       "attributes": {
         "Address": "1000 BLK IBERVILLE ST",
@@ -24,14 +23,18 @@
       },
       "event_id": "incident-20260508-008047",
       "event_time_local": "2026-05-08T16:08:09-05:00",
-      "first_seen_utc": "2026-05-08T16:08:09-05:00",
       "incident": "008047",
-      "last_seen_utc": "2026-05-08T16:08:09-05:00",
       "lat": 29.95623223000007,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -90.07139693999994,
       "object_id": 2865,
-      "observations": 50,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-09-11T18:26:57.567117Z"
+        }
+      },
       "time_create": 1778256489000,
       "time_create_utc": 1778274489000,
       "title": "FLOOD EVENT"

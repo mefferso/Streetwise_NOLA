@@ -4,7 +4,6 @@
   "event_count": 20,
   "events": [
     {
-      "active": false,
       "address": "ORLEANS AV / N BROAD ST",
       "attributes": {
         "Address": "ORLEANS AV / N BROAD ST",
@@ -24,20 +23,23 @@
       },
       "event_id": "incident-20261222-023359",
       "event_time_local": "2026-12-22T23:16:27-06:00",
-      "first_seen_utc": "2026-12-22T23:16:27-06:00",
       "incident": "023359",
-      "last_seen_utc": "2026-12-22T23:16:27-06:00",
       "lat": 29.970675940000035,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -90.08279930999998,
       "object_id": 2971,
-      "observations": 5,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-12-23T15:04:19.048277Z"
+        }
+      },
       "time_create": 1797981387000,
       "time_create_utc": 1798002987000,
       "title": "FLOOD EVENT"
     },
     {
-      "active": false,
       "address": "822 N ROBERTSON ST",
       "attributes": {
         "Address": "822 N ROBERTSON ST",
@@ -57,20 +59,23 @@
       },
       "event_id": "incident-20261222-023358",
       "event_time_local": "2026-12-22T23:14:11-06:00",
-      "first_seen_utc": "2026-12-22T23:14:11-06:00",
       "incident": "023358",
-      "last_seen_utc": "2026-12-22T23:14:11-06:00",
       "lat": 29.96450825000005,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -90.07130417999997,
       "object_id": 2970,
-      "observations": 5,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-12-23T15:04:19.048277Z"
+        }
+      },
       "time_create": 1797981251000,
       "time_create_utc": 1798002851000,
       "title": "FLOOD EVENT"
     },
     {
-      "active": false,
       "address": "CALLIOPE ST / US 90B E ONRAMP CALLIOPE ST",
       "attributes": {
         "Address": "CALLIOPE ST / US 90B E ONRAMP CALLIOPE ST",
@@ -90,20 +95,23 @@
       },
       "event_id": "incident-20261222-023346",
       "event_time_local": "2026-12-22T22:55:23-06:00",
-      "first_seen_utc": "2026-12-22T22:55:23-06:00",
       "incident": "023346",
-      "last_seen_utc": "2026-12-22T22:55:23-06:00",
       "lat": 29.943698020000056,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -90.07555895999997,
       "object_id": 2969,
-      "observations": 5,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-12-23T15:04:19.048277Z"
+        }
+      },
       "time_create": 1797980123000,
       "time_create_utc": 1798001723000,
       "title": "FLOOD EVENT"
     },
     {
-      "active": false,
       "address": "CALLIOPE ST (6H03) / LOYOLA AV",
       "attributes": {
         "Address": "CALLIOPE ST (6H03) / LOYOLA AV",
@@ -123,20 +131,23 @@
       },
       "event_id": "incident-20261222-023332",
       "event_time_local": "2026-12-22T22:40:50-06:00",
-      "first_seen_utc": "2026-12-22T22:40:50-06:00",
       "incident": "023332",
-      "last_seen_utc": "2026-12-22T22:40:50-06:00",
       "lat": 29.944895620000068,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -90.07892708999998,
       "object_id": 2968,
-      "observations": 5,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-12-23T15:04:19.048277Z"
+        }
+      },
       "time_create": 1797979250000,
       "time_create_utc": 1798000850000,
       "title": "FLOOD EVENT"
     },
     {
-      "active": false,
       "address": "4000 BLK S CARROLLTON AV",
       "attributes": {
         "Address": "4000 BLK S CARROLLTON AV",
@@ -156,20 +167,23 @@
       },
       "event_id": "incident-20261222-023331",
       "event_time_local": "2026-12-22T22:39:54-06:00",
-      "first_seen_utc": "2026-12-22T22:39:54-06:00",
       "incident": "023331",
-      "last_seen_utc": "2026-12-22T22:39:54-06:00",
       "lat": 29.968430910000052,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -90.10697812999996,
       "object_id": 2967,
-      "observations": 5,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-12-23T15:04:19.048277Z"
+        }
+      },
       "time_create": 1797979194000,
       "time_create_utc": 1798000794000,
       "title": "FLOOD EVENT"
     },
     {
-      "active": false,
       "address": "US90B W AFTER S CARROLLTON ONRAMP",
       "attributes": {
         "Address": "US90B W AFTER S CARROLLTON ONRAMP",
@@ -189,20 +203,23 @@
       },
       "event_id": "incident-20261222-023326",
       "event_time_local": "2026-12-22T22:37:31-06:00",
-      "first_seen_utc": "2026-12-22T22:37:31-06:00",
       "incident": "023326",
-      "last_seen_utc": "2026-12-22T22:37:31-06:00",
       "lat": 29.95518123000005,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -90.09072017999995,
       "object_id": 2966,
-      "observations": 5,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-12-23T15:04:19.048277Z"
+        }
+      },
       "time_create": 1797979051000,
       "time_create_utc": 1798000651000,
       "title": "SUPERDOME CLAIBORNE EXIT"
     },
     {
-      "active": false,
       "address": "EARHART BLVD (6J03) / MAGNOLIA ST",
       "attributes": {
         "Address": "EARHART BLVD (6J03) / MAGNOLIA ST",
@@ -222,20 +239,23 @@
       },
       "event_id": "incident-20261222-023324",
       "event_time_local": "2026-12-22T22:35:51-06:00",
-      "first_seen_utc": "2026-12-22T22:35:51-06:00",
       "incident": "023324",
-      "last_seen_utc": "2026-12-22T22:35:51-06:00",
       "lat": 29.948300250000045,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -90.08348883999997,
       "object_id": 2965,
-      "observations": 5,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-12-23T15:04:19.048277Z"
+        }
+      },
       "time_create": 1797978951000,
       "time_create_utc": 1798000551000,
       "title": "FLOOD EVENT"
     },
     {
-      "active": false,
       "address": "I-10 W AFTER POYDRAS ONRAMP",
       "attributes": {
         "Address": "I-10 W AFTER POYDRAS ONRAMP",
@@ -255,20 +275,23 @@
       },
       "event_id": "incident-20261222-023323",
       "event_time_local": "2026-12-22T22:34:38-06:00",
-      "first_seen_utc": "2026-12-22T22:34:38-06:00",
       "incident": "023323",
-      "last_seen_utc": "2026-12-22T22:34:38-06:00",
       "lat": 29.96285492000004,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -90.10112719999995,
       "object_id": 2964,
-      "observations": 5,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-12-23T15:04:19.048277Z"
+        }
+      },
       "time_create": 1797978878000,
       "time_create_utc": 1798000478000,
       "title": "AIRLINE EXIT"
     },
     {
-      "active": false,
       "address": "BANKS ST (1L01) / S GAYOSO ST",
       "attributes": {
         "Address": "BANKS ST (1L01) / S GAYOSO ST",
@@ -288,20 +311,23 @@
       },
       "event_id": "incident-20261222-023321",
       "event_time_local": "2026-12-22T22:31:42-06:00",
-      "first_seen_utc": "2026-12-22T22:31:42-06:00",
       "incident": "023321",
-      "last_seen_utc": "2026-12-22T22:31:42-06:00",
       "lat": 29.96508496000007,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -90.09281894999998,
       "object_id": 2963,
-      "observations": 5,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-12-23T15:04:19.048277Z"
+        }
+      },
       "time_create": 1797978702000,
       "time_create_utc": 1798000302000,
       "title": "FLOOD EVENT"
     },
     {
-      "active": false,
       "address": "3700 DOWNMAN RD",
       "attributes": {
         "Address": "3700 DOWNMAN RD",
@@ -321,20 +347,23 @@
       },
       "event_id": "incident-20261222-023317",
       "event_time_local": "2026-12-22T22:30:12-06:00",
-      "first_seen_utc": "2026-12-22T22:30:12-06:00",
       "incident": "023317",
-      "last_seen_utc": "2026-12-22T22:30:12-06:00",
       "lat": 30.007207410000035,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -90.02066584999994,
       "object_id": 2962,
-      "observations": 5,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-12-23T15:04:19.048277Z"
+        }
+      },
       "time_create": 1797978612000,
       "time_create_utc": 1798000212000,
       "title": "FLOOD EVENT"
     },
     {
-      "active": false,
       "address": "CHEF MENTEUR HWY / DOWNMAN RD",
       "attributes": {
         "Address": "CHEF MENTEUR HWY / DOWNMAN RD",
@@ -354,20 +383,23 @@
       },
       "event_id": "incident-20261222-023316",
       "event_time_local": "2026-12-22T22:29:50-06:00",
-      "first_seen_utc": "2026-12-22T22:29:50-06:00",
       "incident": "023316",
-      "last_seen_utc": "2026-12-22T22:29:50-06:00",
       "lat": 30.00972285000006,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -90.02089089999998,
       "object_id": 2961,
-      "observations": 5,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-12-23T15:04:19.048277Z"
+        }
+      },
       "time_create": 1797978590000,
       "time_create_utc": 1798000190000,
       "title": "FLOOD EVENT"
     },
     {
-      "active": false,
       "address": "4450 N GALVEZ ST",
       "attributes": {
         "Address": "4450 N GALVEZ ST",
@@ -387,20 +419,23 @@
       },
       "event_id": "incident-20261222-023299",
       "event_time_local": "2026-12-22T22:18:32-06:00",
-      "first_seen_utc": "2026-12-22T22:18:32-06:00",
       "incident": "023299",
-      "last_seen_utc": "2026-12-22T22:18:32-06:00",
       "lat": 29.974832260000028,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -90.02807895999996,
       "object_id": 2960,
-      "observations": 5,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-12-23T15:04:19.048277Z"
+        }
+      },
       "time_create": 1797977912000,
       "time_create_utc": 1797999512000,
       "title": "FLOOD EVENT"
     },
     {
-      "active": false,
       "address": "I-610 E / FRANKLIN AV",
       "attributes": {
         "Address": "I-610 E / FRANKLIN AV",
@@ -420,20 +455,23 @@
       },
       "event_id": "incident-20261222-023295",
       "event_time_local": "2026-12-22T22:15:40-06:00",
-      "first_seen_utc": "2026-12-22T22:15:40-06:00",
       "incident": "023295",
-      "last_seen_utc": "2026-12-22T22:15:40-06:00",
       "lat": 29.992030150000062,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -90.04934823999997,
       "object_id": 2959,
-      "observations": 5,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-12-23T15:04:19.048277Z"
+        }
+      },
       "time_create": 1797977740000,
       "time_create_utc": 1797999340000,
       "title": "FLOOD EVENT"
     },
     {
-      "active": false,
       "address": "I-610 W ONRAMP / FRANKLIN AV",
       "attributes": {
         "Address": "I-610 W ONRAMP / FRANKLIN AV",
@@ -453,20 +491,23 @@
       },
       "event_id": "incident-20261222-023293",
       "event_time_local": "2026-12-22T22:15:00-06:00",
-      "first_seen_utc": "2026-12-22T22:15:00-06:00",
       "incident": "023293",
-      "last_seen_utc": "2026-12-22T22:15:00-06:00",
       "lat": 29.99292667000003,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -90.04958883999996,
       "object_id": 2958,
-      "observations": 5,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-12-23T15:04:19.048277Z"
+        }
+      },
       "time_create": 1797977700000,
       "time_create_utc": 1797999300000,
       "title": "FLOOD EVENT"
     },
     {
-      "active": false,
       "address": "ALVAR ST (5Q03) / CHICKASAW ST",
       "attributes": {
         "Address": "ALVAR ST (5Q03) / CHICKASAW ST",
@@ -486,20 +527,23 @@
       },
       "event_id": "incident-20261222-023292",
       "event_time_local": "2026-12-22T22:14:06-06:00",
-      "first_seen_utc": "2026-12-22T22:14:06-06:00",
       "incident": "023292",
-      "last_seen_utc": "2026-12-22T22:14:06-06:00",
       "lat": 29.998771220000037,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -90.02994436999995,
       "object_id": 2957,
-      "observations": 5,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-12-23T15:04:19.048277Z"
+        }
+      },
       "time_create": 1797977646000,
       "time_create_utc": 1797999246000,
       "title": "FLOOD EVENT"
     },
     {
-      "active": false,
       "address": "CANAL BLVD / HOMEDALE ST",
       "attributes": {
         "Address": "CANAL BLVD / HOMEDALE ST",
@@ -519,20 +563,23 @@
       },
       "event_id": "incident-20261222-023287",
       "event_time_local": "2026-12-22T22:09:49-06:00",
-      "first_seen_utc": "2026-12-22T22:09:49-06:00",
       "incident": "023287",
-      "last_seen_utc": "2026-12-22T22:09:49-06:00",
       "lat": 29.991799540000045,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -90.10963998999995,
       "object_id": 2956,
-      "observations": 5,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-12-23T15:04:19.048277Z"
+        }
+      },
       "time_create": 1797977389000,
       "time_create_utc": 1797998989000,
       "title": "FLOOD EVENT"
     },
     {
-      "active": false,
       "address": "I-10 W / OLD GENTILLY RD ONRAMP",
       "attributes": {
         "Address": "I-10 W / OLD GENTILLY RD ONRAMP",
@@ -552,20 +599,23 @@
       },
       "event_id": "incident-20261222-023276",
       "event_time_local": "2026-12-22T21:59:46-06:00",
-      "first_seen_utc": "2026-12-22T21:59:46-06:00",
       "incident": "023276",
-      "last_seen_utc": "2026-12-22T21:59:46-06:00",
       "lat": 30.00131379000004,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -90.03966461999994,
       "object_id": 2955,
-      "observations": 5,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-12-23T15:04:19.048277Z"
+        }
+      },
       "time_create": 1797976786000,
       "time_create_utc": 1797998386000,
       "title": "FLOOD EVENT"
     },
     {
-      "active": false,
       "address": "5300 BLK CAMERON BLVD",
       "attributes": {
         "Address": "5300 BLK CAMERON BLVD",
@@ -585,20 +635,23 @@
       },
       "event_id": "incident-20261222-023275",
       "event_time_local": "2026-12-22T21:59:18-06:00",
-      "first_seen_utc": "2026-12-22T21:59:18-06:00",
       "incident": "023275",
-      "last_seen_utc": "2026-12-22T21:59:18-06:00",
       "lat": 30.01334975000003,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -90.06399629999999,
       "object_id": 2954,
-      "observations": 5,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-12-23T15:04:19.048277Z"
+        }
+      },
       "time_create": 1797976758000,
       "time_create_utc": 1797998358000,
       "title": "FLOOD EVENT"
     },
     {
-      "active": false,
       "address": "GENTILLY BLVD (3L03) / PARIS AV",
       "attributes": {
         "Address": "GENTILLY BLVD (3L03) / PARIS AV",
@@ -618,20 +671,23 @@
       },
       "event_id": "incident-20261222-023274",
       "event_time_local": "2026-12-22T21:57:20-06:00",
-      "first_seen_utc": "2026-12-22T21:57:20-06:00",
       "incident": "023274",
-      "last_seen_utc": "2026-12-22T21:57:20-06:00",
       "lat": 29.989512280000042,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -90.07285831999997,
       "object_id": 2953,
-      "observations": 5,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-12-23T15:04:19.048277Z"
+        }
+      },
       "time_create": 1797976640000,
       "time_create_utc": 1797998240000,
       "title": "FLOOD EVENT"
     },
     {
-      "active": false,
       "address": "ST CLAUDE AV / REYNES ST (5E01)",
       "attributes": {
         "Address": "ST CLAUDE AV / REYNES ST (5E01)",
@@ -651,14 +707,18 @@
       },
       "event_id": "incident-20261222-022892",
       "event_time_local": "2026-12-22T14:10:34-06:00",
-      "first_seen_utc": "2026-12-22T14:10:34-06:00",
       "incident": "022892",
-      "last_seen_utc": "2026-12-22T14:10:34-06:00",
       "lat": 29.962644370000078,
+      "live_absent_by_utc": null,
+      "live_observation_count": 0,
       "lon": -90.02227460999995,
       "object_id": 2952,
-      "observations": 5,
       "source_layer": 3,
+      "sources": {
+        "3": {
+          "first_capture_utc": "2026-12-23T15:04:19.048277Z"
+        }
+      },
       "time_create": 1797948634000,
       "time_create_utc": 1797970234000,
       "title": "FLOOD EVENT"

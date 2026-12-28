@@ -102,19 +102,78 @@ export function archiveDays(now, hours) {
   return dates;
 }
 
+export function centralDayBounds(date) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
+  const raw = Date.parse(date + 'T00:00:00Z');
+  if (!Number.isFinite(raw) || new Date(raw).toISOString().slice(0, 10) !== date) return null;
+  const start = observationTime(raw);
+  const end = observationTime(raw + DAY_MS);
+  return start === null || end === null ? null : {start, end};
+}
+
 export function parseArchive(text) {
   return text.split('\n').filter(Boolean).flatMap(line => {
-    const {observations} = JSON.parse(line);
-    if (!Array.isArray(observations)) throw new Error('Invalid Hyfi archive');
-    return observations.map(normalize).filter(Boolean);
+    const batch = JSON.parse(line);
+    if (!Array.isArray(batch.observations)) throw new Error('Invalid Hyfi archive');
+    const capturedAt = Date.parse(batch.captured_at_utc);
+    return batch.observations.map(normalize).filter(Boolean).map(obs => ({...obs, capturedAt}));
   });
 }
 
-export function windowSeries(observations, sensor, now, hours) {
+function availableAt(obs, at) {
+  return Number.isFinite(obs.capturedAt) && obs.capturedAt <= at &&
+    (obs.time === null || obs.time <= at);
+}
+
+export function latestHistorical(observations, at) {
+  const latest = new Map();
+  for (const obs of observations) {
+    if (!availableAt(obs, at)) continue;
+    const previous = latest.get(obs.id);
+    if (!previous || (obs.time ?? -Infinity) > (previous.time ?? -Infinity) ||
+        (obs.time === previous.time && obs.capturedAt > previous.capturedAt)) {
+      latest.set(obs.id, obs);
+    }
+  }
+  return latest;
+}
+
+export async function historicalSnapshot(index, date, at, load) {
+  const partitions = Object.keys(index).filter(day => day !== 'undated' && day <= date).sort().reverse();
+  if (index.undated) partitions.push('undated');
+  const eligibleSites = partition => Object.entries(index[partition].sites)
+    .filter(([, first]) => Date.parse(first) <= at).map(([site]) => site);
+  const hasCaptures = Object.values(index).some(entry => entry.capture_days.includes(date));
+  const latest = new Map();
+  const untimed = new Map();
+  let partial = false;
+  for (const partition of partitions) {
+    if (eligibleSites(partition).every(site => latest.has(site))) continue;
+    try {
+      const rows = await load(partition);
+      if (!rows.length) partial = true;
+      for (const [site, obs] of latestHistorical(rows, at)) {
+        if (obs.time === null) {
+          const previous = untimed.get(site);
+          if (!previous || obs.capturedAt > previous.capturedAt) untimed.set(site, obs);
+        } else if (!latest.has(site)) {
+          latest.set(site, obs);
+        }
+      }
+    } catch {
+      partial = true;
+    }
+  }
+  for (const [site, obs] of untimed) if (!latest.has(site)) latest.set(site, obs);
+  return {sensors: Array.from(latest.values()), hasCaptures, partial};
+}
+
+export function windowSeries(observations, sensor, now, hours, historical = false) {
   const samples = new Map();
   const start = now - hours * 3_600_000;
-  for (const obs of [...observations, sensor]) {
-    if (obs.id === sensor.id && obs.time !== null && obs.time >= start && obs.time <= now) {
+  for (const obs of historical ? observations : [...observations, sensor]) {
+    if (obs.id === sensor.id && obs.time !== null && obs.time >= start && obs.time <= now &&
+        (!historical || availableAt(obs, now))) {
       samples.set(obs.rawTime, obs);
     }
   }

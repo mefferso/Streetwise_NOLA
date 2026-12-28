@@ -1,15 +1,22 @@
 import {
-  HYFI_QUERY, archiveDays, fetchSensors, parseArchive, readingTrend, request, sensorState, windowSeries,
+  HYFI_QUERY, archiveDays, centralDayBounds, fetchSensors, historicalSnapshot, parseArchive,
+  readingTrend, request, sensorState, windowSeries,
 } from './hyfi-data.mjs';
 
 const toggle = document.getElementById('showHyfi');
 const panel = document.getElementById('hyfiControls');
 const health = document.getElementById('hyfiHealth');
 const count = document.getElementById('hyfiCount');
+const playback = document.getElementById('hyfiPlayback');
+const timeSlider = document.getElementById('hyfiArchiveTime');
+const clock = document.getElementById('hyfiArchiveClock');
 const legend = document.getElementById('hyfiLegend');
 const markers = L.layerGroup();
 const byId = new Map();
 const archives = new Map();
+const archiveBase = location.hostname === 'mefferso.github.io'
+  ? 'https://raw.githubusercontent.com/mefferso/Streetwise_NOLA/main/data/hyfi/'
+  : './data/hyfi/';
 const styles = {
   reading: {label: 'Recent reading', color: '#64d9dc'},
   stale: {label: 'Stale', color: '#ffba55', dash: '2 2'},
@@ -23,11 +30,19 @@ let reachable = false;
 let sensors = [];
 let activePopup;
 let lastSuccess;
+let playbackDate;
+let playbackBounds;
+let playbackAt;
+let playbackVersion = 0;
 const localDate = new Intl.DateTimeFormat('en-US', {
   timeZone: 'America/Chicago', dateStyle: 'medium', timeStyle: 'short',
 });
 const localHour = new Intl.DateTimeFormat('en-US', {
   timeZone: 'America/Chicago', month: 'numeric', day: 'numeric', hour: 'numeric', minute: '2-digit',
+});
+
+const playbackClock = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'America/Chicago', hour: 'numeric', minute: '2-digit', timeZoneName: 'short',
 });
 
 for (const style of Object.values(styles)) {
@@ -40,28 +55,31 @@ for (const style of Object.values(styles)) {
 }
 
 function updateVisibility() {
-  if (liveView && toggle.checked) markers.addTo(map);
+  if (toggle.checked) markers.addTo(map);
   else map.removeLayer(markers);
   legend.hidden = !toggle.checked;
-  panel.hidden = !liveView;
+  panel.hidden = false;
+  playback.hidden = liveView || !playbackBounds;
+}
+
+function cachedArchive(file, parse, missing) {
+  const cached = archives.get(file);
+  if (cached && Date.now() - cached.requested < 120_000) return cached.result;
+  // Scheduled GITHUB_TOKEN pushes may not trigger a Pages rebuild.
+  const result = request(archiveBase + file)
+    .then(async response => parse(await response.text()))
+    .catch(error => {
+      if (error.status === 404 && missing) return [];
+      if (archives.get(file)?.result === result) archives.delete(file);
+      throw error;
+    });
+  if (archives.size >= 32) archives.delete(archives.keys().next().value);
+  archives.set(file, {requested: Date.now(), result});
+  return result;
 }
 
 function archiveFor(date) {
-  const cached = archives.get(date);
-  if (cached && Date.now() - cached.requested < 120_000) return cached.result;
-  // Scheduled GITHUB_TOKEN pushes may not trigger a Pages rebuild.
-  const base = location.hostname === 'mefferso.github.io'
-    ? 'https://raw.githubusercontent.com/mefferso/Streetwise_NOLA/main/data/hyfi/'
-    : './data/hyfi/';
-  const result = request(base + date + '.jsonl')
-    .then(async response => parseArchive(await response.text()))
-    .catch(error => {
-      if (error.status === 404) return [];
-      archives.delete(date);
-      throw error;
-    });
-  archives.set(date, {requested: Date.now(), result});
-  return result;
+  return cachedArchive(date + '.jsonl', parseArchive, true);
 }
 
 function drawChart(canvas, points, from, to) {
@@ -123,16 +141,17 @@ function buildPopup(entry) {
 
   async function draw() {
     const version = ++drawVersion;
-    const now = Date.now();
+    const historical = !liveView;
+    const now = historical ? playbackAt : Date.now();
     const hours = Number(select.value);
     const sensor = entry.sensor;
-    const state = sensorState(sensor, now, reachable);
+    const state = sensorState(sensor, now, historical || reachable);
     title.textContent = sensor.name;
     reading.textContent = `${describeStatus(sensor)} · ${styles[state].label}` +
       (sensor.value === null ? '' : ` · Raw ${sensor.value} (unit unknown)`);
     const minutes = sensor.time === null ? null : Math.floor((now - sensor.time) / 60_000);
     age.textContent = minutes === null ? 'Observation time unavailable' :
-      `${localDate.format(sensor.time)} CT (inferred) · ${minutes < 0 ? 'ahead of browser clock' : minutes + ' min ago'}`;
+      `${localDate.format(sensor.time)} CT (inferred) · ${minutes < 0 ? 'ahead of browser clock' : minutes + ' min before ' + (historical ? 'playback' : 'now')}`;
     summary.textContent = 'Loading archived observations…';
     trend.textContent = '';
     canvas.hidden = true;
@@ -141,9 +160,9 @@ function buildPopup(entry) {
     if (version !== drawVersion) return;
     const failed = results.some(result => result.status === 'rejected');
     const rows = results.flatMap(result => result.status === 'fulfilled' ? result.value : []);
-    const series = windowSeries(rows, sensor, now, hours);
+    const series = windowSeries(rows, sensor, now, hours, historical);
     const points = series.filter(obs => obs.status === 'installed' && obs.value !== null);
-    if (!failed && reachable) trend.textContent = readingTrend(series, sensor, now);
+    if (!failed && (historical || reachable)) trend.textContent = readingTrend(series, sensor, now);
     if (!points.length) {
       summary.textContent = failed ? 'Could not load sensor history.' : 'No usable observations in this period.';
       return;
@@ -165,12 +184,11 @@ function buildPopup(entry) {
   return root;
 }
 
-function render() {
-  const now = Date.now();
+function render(observations, now, available) {
   const visibleIds = new Set();
   let recent = 0;
-  for (const sensor of sensors) {
-    const status = sensorState(sensor, now, reachable);
+  for (const sensor of observations) {
+    const status = sensorState(sensor, now, available);
     if (status === 'reading') recent++;
     if (!sensor.location) continue;
     visibleIds.add(sensor.id);
@@ -197,12 +215,64 @@ function render() {
     markers.removeLayer(entry.marker);
     byId.delete(id);
   }
-  count.textContent = sensors.length || '—';
+  count.textContent = observations.length || '—';
+  activePopup?.draw();
+  return recent;
+}
+
+function renderLive() {
+  const recent = render(sensors, Date.now(), reachable);
   health.textContent = reachable
     ? `City feed responding · ${recent} recent readings`
     : lastSuccess ? `City feed unavailable · last success ${localDate.format(lastSuccess)} CT` : 'City feed unavailable';
   health.classList.toggle('error-text', !reachable);
-  activePopup?.draw();
+}
+
+async function loadPlayback() {
+  if (liveView || !playbackBounds) return;
+  const version = ++playbackVersion;
+  const minute = Number(timeSlider.value);
+  playbackAt = minute === Number(timeSlider.max)
+    ? playbackBounds.end - 1 : playbackBounds.start + minute * 60_000;
+  const at = playbackAt;
+  const date = playbackDate;
+  timeSlider.setAttribute('aria-valuetext', playbackClock.format(at));
+  clock.textContent = playbackClock.format(at);
+  render([], at, true);
+  health.classList.remove('error-text');
+  health.textContent = 'Loading archived Hyfi observations…';
+  try {
+    const index = await cachedArchive('index.json', JSON.parse, false);
+    const snapshot = await historicalSnapshot(index, date, at, archiveFor);
+    if (version !== playbackVersion) return;
+    render(snapshot.sensors, at, true);
+    const observed = snapshot.sensors.length;
+    const status = snapshot.hasCaptures
+      ? observed ? `${observed} archived sites as of ${playbackClock.format(at)}` : 'No archived Hyfi observations available by this time.'
+      : `No Hyfi observations were archived on ${date}.`;
+    health.textContent = status +
+      (!snapshot.hasCaptures && observed ? ` Showing ${observed} sites from earlier captures.` : '') +
+      (snapshot.partial ? ' Archive partially unavailable.' : '');
+    health.classList.toggle('error-text', snapshot.partial);
+  } catch {
+    if (version !== playbackVersion) return;
+    health.textContent = 'Hyfi archive unavailable.';
+    health.classList.add('error-text');
+  }
+}
+
+function selectDate(date) {
+  if (date !== playbackDate) {
+    playbackDate = date;
+    playbackBounds = centralDayBounds(date);
+    if (playbackBounds) {
+      const max = (playbackBounds.end - playbackBounds.start) / 60_000 - 1;
+      timeSlider.max = max;
+      timeSlider.value = Math.max(0, Math.min(max, Math.floor((Date.now() - playbackBounds.start) / 60_000)));
+    }
+  }
+  updateVisibility();
+  loadPlayback();
 }
 
 async function refreshHyfi() {
@@ -216,16 +286,23 @@ async function refreshHyfi() {
     reachable = false;
   } finally {
     busy = false;
-    render();
+    if (liveView) renderLive();
   }
 }
 
 toggle.addEventListener('change', updateVisibility);
 window.addEventListener('deja-view-mode', event => {
   liveView = event.detail.mode === 'live';
+  playbackVersion++;
+  render([], Date.now(), false);
   updateVisibility();
-  if (liveView) refreshHyfi();
+  if (liveView) {
+    renderLive();
+    refreshHyfi();
+  }
 });
+window.addEventListener('deja-archive-date', event => selectDate(event.detail.date));
+timeSlider.addEventListener('input', loadPlayback);
 document.getElementById('refreshBtn').addEventListener('click', refreshHyfi);
 setInterval(() => {
   if (document.getElementById('autoRefreshToggle').checked) refreshHyfi();

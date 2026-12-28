@@ -9,10 +9,12 @@ import urllib.request
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 URL = "https://eocgis.nola.gov/server/rest/services/HYFI/MapServer/0/query"
 ORIGIN = "https://mefferso.github.io"
 ROOT = Path("data/hyfi")
+CENTRAL = ZoneInfo("America/Chicago")
 UNITS = dict.fromkeys(("water_level", "bed_height", "sensor_height"))
 
 
@@ -115,22 +117,59 @@ def archive(snapshot, now, directory):
     if pending:
         directory.mkdir(parents=True, exist_ok=True)
     for path, content in pending:
-        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=directory, delete=False) as temp:
-            temporary = Path(temp.name)
-            try:
-                temp.write(content)
-                temp.close()
-                temporary.replace(path)
-            finally:
-                temporary.unlink(missing_ok=True)
+        write_atomic(path, content)
+    if directory.exists():
+        update_index(directory)
     return added, conflicts
+
+
+def write_atomic(path, content):
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as temp:
+        temporary = Path(temp.name)
+        try:
+            temp.write(content)
+            temp.close()
+            temporary.replace(path)
+        finally:
+            temporary.unlink(missing_ok=True)
+
+
+def update_index(directory, *, rebuild=False):
+    """Index site membership and capture dates without rewriting observation files."""
+    target = directory / "index.json"
+    previous = json.loads(target.read_text()) if target.exists() else {}
+    index = {}
+    for path in sorted(directory.glob("*.jsonl")):
+        size = path.stat().st_size
+        cached = previous.get(path.stem, {})
+        if not rebuild and cached.get("bytes") == size:
+            index[path.stem] = cached
+            continue
+        sites = {}
+        days = set()
+        with path.open() as handle:
+            for line in handle:
+                capture = json.loads(line)
+                stamp = datetime.fromisoformat(capture["captured_at_utc"].replace("Z", "+00:00"))
+                days.add(stamp.astimezone(CENTRAL).date().isoformat())
+                canonical = stamp.astimezone(timezone.utc).isoformat(timespec="seconds")
+                for feature in capture["observations"]:
+                    site = feature["attributes"]["site"]
+                    sites[site] = min(sites.get(site, canonical), canonical)
+        index[path.stem] = {"bytes": size, "capture_days": sorted(days), "sites": sites}
+    if index != previous:
+        write_atomic(target, json.dumps(index, sort_keys=True, separators=(",", ":")) + "\n")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Check the live feed without writing files")
+    parser.add_argument("--index-only", action="store_true", help="Index retained partitions without querying the feed")
     parser.add_argument("--directory", type=Path, default=ROOT)
     args = parser.parse_args()
+    if args.index_only:
+        update_index(args.directory, rebuild=True)
+        return
     snapshot, cors = fetch_snapshot()
     counts = Counter(feature["attributes"]["site"] for feature in snapshot)
     statuses = Counter(feature["attributes"].get("site_status") for feature in snapshot)

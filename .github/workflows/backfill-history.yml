@@ -3,6 +3,7 @@ name: Backfill flood history
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - 'scripts/backfill_history.py'
       - '.github/workflows/backfill-history.yml'

@@ -521,3 +521,23 @@ button:hover {
 .alert-archive h3 {font-size:13px;color:var(--yellow);margin:10px 0 8px}
 .city-alert-entry {padding:10px;background:var(--panel-2);border:1px solid var(--border);border-radius:8px;margin-bottom:8px;font-size:13px;line-height:1.45}
 .city-alert-entry small {display:block;color:var(--muted);margin-top:5px}
+
+.hyfi-playback {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.hyfi-playback input[type="range"] {
+  display: block;
+  width: 100%;
+  margin: 4px 0;
+  accent-color: var(--yellow);
+}
+
+.hyfi-playback output {
+  display: block;
+  margin-bottom: 8px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}

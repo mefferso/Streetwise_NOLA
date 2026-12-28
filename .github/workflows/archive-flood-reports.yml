@@ -5,6 +5,7 @@ on:
     - cron: '*/10 * * * *'
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - 'scripts/archive_flood_reports.py'
       - '.github/workflows/archive-flood-reports.yml'

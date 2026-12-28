@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import {
-  STALE_MS, archiveDays, fetchSensors, normalize, observationTime, parseArchive, readingTrend,
+  STALE_MS, archiveDays, centralDayBounds, fetchSensors, historicalSnapshot, latestHistorical, normalize, observationTime, parseArchive, readingTrend,
   sensorState, windowSeries,
 } from '../hyfi-data.mjs';
 
@@ -86,4 +86,54 @@ test('follows transfer limits and rejects HTTP, ArcGIS and partial-schema failur
   await assert.rejects(fetchSensors(async () => ({ok: false, status: 503})), /HTTP 503/);
   await assert.rejects(fetchSensors(async () => ({ok: true, json: async () => ({error: {code: 500}})})), /Invalid Hyfi response/);
   await assert.rejects(fetchSensors(async () => ({ok: true, json: async () => payload([feature()], true)})), /repeated Hyfi record/);
+});
+
+test('historical selection and hydrographs exclude future and late-captured readings', () => {
+  const known = {...normalize(feature()), capturedAt: instant};
+  const late = {...normalize(feature({timestamp: raw + 1000})), capturedAt: now + 1000};
+  const future = {...normalize(feature({timestamp: raw + 240_000})), capturedAt: now};
+  const currentOnly = normalize(feature({timestamp: raw + 30_000, water_level: 999}));
+  assert.deepEqual([...latestHistorical([known, late, future, currentOnly], now).values()], [known]);
+  for (const hours of [6, 24, 48, 72]) {
+    assert.deepEqual(windowSeries([known, late, future, currentOnly], currentOnly, now, hours, true), [known]);
+  }
+  assert.deepEqual(windowSeries([], currentOnly, now, 6, true), []);
+});
+
+test('historical snapshot finds earlier stale observations, missing values and undated sites', async () => {
+  const first = new Date(instant).toISOString();
+  const index = {
+    '2026-12-27': {capture_days: ['2026-12-27'], sites: {OLD: first}},
+    '2026-12-28': {capture_days: ['2026-12-28'], sites: {ABCD: first, OLD: first}},
+    '2026-12-29': {capture_days: ['2026-12-29'], sites: {FUTURE: first}},
+    undated: {capture_days: ['2026-12-28'], sites: {UNDATED: first}},
+  };
+  const known = {...normalize(feature({water_level: null})), capturedAt: instant};
+  const stale = {...normalize(feature({site: 'OLD', timestamp: raw - 86_400_000})), capturedAt: instant};
+  const later = {...normalize(feature({site: 'OLD', timestamp: raw + 300_000})), capturedAt: now};
+  const undated = {...normalize(feature({site: 'UNDATED', timestamp: null})), capturedAt: instant};
+  const rows = {'2026-12-28': [known, later], '2026-12-27': [stale], undated: [undated]};
+  const queried = [];
+  const load = async day => {
+    queried.push(day);
+    return rows[day];
+  };
+  const snapshot = await historicalSnapshot(index, '2026-12-28', now, load);
+  assert.deepEqual(queried, ['2026-12-28', '2026-12-27', 'undated']);
+  assert.deepEqual(snapshot, {sensors: [known, stale, undated], hasCaptures: true, partial: false});
+  assert.deepEqual(snapshot.sensors.map(sensor => sensorState(sensor, now)), ['unavailable', 'stale', 'unavailable']);
+  const before = await historicalSnapshot(index, '2026-12-22', Date.parse('2026-12-23T05:59:00Z'), load);
+  assert.deepEqual(before, {sensors: [], hasCaptures: false, partial: false});
+});
+
+test('Central playback ranges span both DST transitions without overlapping adjacent days', () => {
+  const winter = centralDayBounds('2026-12-28');
+  assert.equal(winter.start, Date.parse('2026-12-28T06:00:00Z'));
+  assert.equal(winter.end, centralDayBounds('2026-12-29').start);
+  const spring = centralDayBounds('2026-03-08');
+  const fall = centralDayBounds('2026-11-01');
+  assert.equal((spring.end - spring.start) / 3_600_000, 23);
+  assert.equal((fall.end - fall.start) / 3_600_000, 25);
+  assert.equal(fall.end, centralDayBounds('2026-11-02').start);
+  assert.equal(centralDayBounds('2026-02-30'), null);
 });

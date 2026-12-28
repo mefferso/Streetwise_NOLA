@@ -36,6 +36,7 @@ def main() -> int:
     EVENTS_DIR.mkdir(parents=True, exist_ok=True)
 
     features = fetch_layer(HISTORIC_LAYER_ID)
+    run_iso = datetime.now(timezone.utc).isoformat().replace('+00:00', 'Z')
     reports = deduplicate_reports(
         [normalize_feature(feature, HISTORIC_LAYER_ID) for feature in features]
     )
@@ -44,9 +45,6 @@ def main() -> int:
     skipped_old = 0
     skipped_no_time = 0
     changed_dates: set[str] = set()
-
-    # Historical records are not current/active by definition for this repair.
-    active_ids: set[str] = set()
 
     for report in reports:
         when = parse_local_datetime(report.get('event_time_local'))
@@ -61,7 +59,6 @@ def main() -> int:
         date_value, changed = merge_catalog_event(
             report,
             run_iso=run_iso,
-            active_ids=active_ids,
             fallback_date=fallback_date,
         )
         if changed:
