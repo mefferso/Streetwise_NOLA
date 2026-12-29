@@ -407,7 +407,7 @@
         "Agency": "POLICE",
         "Beat": "2K01",
         "CommonName": null,
-        "ESRI_OID": 93,
+        "ESRI_OID": 2755,
         "Incident": "011109",
         "MapX": -90.12978386,
         "MapY": 29.9473566,
@@ -425,7 +425,7 @@
       "live_absent_by_utc": "2026-07-11T21:06:37.353858Z",
       "live_observation_count": 1,
       "lon": -90.12978385999997,
-      "object_id": 93,
+      "object_id": 2755,
       "source_layer": 3,
       "sources": {
         "1": {
@@ -1251,7 +1251,7 @@
         "Agency": "POLICE",
         "Beat": "1L02",
         "CommonName": null,
-        "ESRI_OID": 86,
+        "ESRI_OID": 2747,
         "Incident": "011056",
         "MapX": -90.09430157,
         "MapY": 29.96608668,
@@ -1269,7 +1269,7 @@
       "live_absent_by_utc": "2026-07-11T23:07:51.984925Z",
       "live_observation_count": 3,
       "lon": -90.09430156999997,
-      "object_id": 86,
+      "object_id": 2747,
       "source_layer": 3,
       "sources": {
         "1": {
@@ -2052,6 +2052,6 @@
       "title": "OVERPASS S CARROLLTON EAST"
     }
   ],
-  "last_archive_run_utc": "2026-12-28T02:08:00.308179Z",
+  "last_archive_run_utc": "2026-12-29T03:09:00.588949Z",
   "timezone": "America/Chicago"
 }
