@@ -1,0 +1,52 @@
+{
+  "active_count": 1,
+  "date": "2026-12-30",
+  "event_count": 1,
+  "events": [
+    {
+      "address": "8000(8300) BLK OLD GENTILLY RD",
+      "attributes": {
+        "Address": "8000(8300) BLK OLD GENTILLY RD",
+        "Agency": "POLICE",
+        "Beat": "7F01",
+        "Comments": "2026-12-30 14:00:40.083: COMPL STS ITS BEEN FLOODED AT LOC FOR ALMOST A MONTH NOW",
+        "CommonName": null,
+        "Dispatched": "N",
+        "ESRI_OID": 1,
+        "FAlarms": null,
+        "Incident": "030534",
+        "MapX": -89.98599346,
+        "MapY": 30.01255547,
+        "OnScene": "N",
+        "PrimaryUnit": null,
+        "Priority": "1C",
+        "SelfInitiated": "N",
+        "TimeCreate": 1798639240000,
+        "TimeCreateUTC": 1798657240000,
+        "Type": "21F",
+        "TypeText": "FLOOD EVENT",
+        "Zip": "70127"
+      },
+      "event_id": "incident-20261230-030534",
+      "event_time_local": "2026-12-30T14:00:40-06:00",
+      "incident": "030534",
+      "lat": 30.012555470000052,
+      "live_absent_by_utc": null,
+      "live_observation_count": 1,
+      "lon": -89.98599345999997,
+      "object_id": 1,
+      "source_layer": 1,
+      "sources": {
+        "1": {
+          "first_capture_utc": "2026-12-30T20:12:04.285242Z",
+          "last_capture_utc": "2026-12-30T20:12:04.285242Z"
+        }
+      },
+      "time_create": 1798639240000,
+      "time_create_utc": 1798657240000,
+      "title": "FLOOD EVENT"
+    }
+  ],
+  "last_archive_run_utc": "2026-12-30T20:12:04.285242Z",
+  "timezone": "America/Chicago"
+}
