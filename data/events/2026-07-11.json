@@ -51,7 +51,7 @@
         "Agency": "POLICE",
         "Beat": "1L04",
         "CommonName": null,
-        "ESRI_OID": 2579,
+        "ESRI_OID": 2907,
         "Incident": "011179",
         "MapX": -90.10560696,
         "MapY": 29.96969015,
@@ -69,7 +69,7 @@
       "live_absent_by_utc": "2026-07-11T23:07:51.984925Z",
       "live_observation_count": 2,
       "lon": -90.10560695999999,
-      "object_id": 2579,
+      "object_id": 2907,
       "source_layer": 3,
       "sources": {
         "1": {
@@ -91,7 +91,7 @@
         "Agency": "POLICE",
         "Beat": "1L03",
         "CommonName": null,
-        "ESRI_OID": 2578,
+        "ESRI_OID": 2906,
         "Incident": "011163",
         "MapX": -90.09835771,
         "MapY": 29.9687168,
@@ -109,7 +109,7 @@
       "live_absent_by_utc": "2026-07-11T23:07:51.984925Z",
       "live_observation_count": 2,
       "lon": -90.09835770999996,
-      "object_id": 2578,
+      "object_id": 2906,
       "source_layer": 3,
       "sources": {
         "1": {
@@ -131,7 +131,7 @@
         "Agency": "POLICE",
         "Beat": "3D02",
         "CommonName": null,
-        "ESRI_OID": 2577,
+        "ESRI_OID": 2905,
         "Incident": "011153",
         "MapX": -90.10335713,
         "MapY": 29.9720906,
@@ -149,7 +149,7 @@
       "live_absent_by_utc": "2026-07-11T22:05:42.891900Z",
       "live_observation_count": 1,
       "lon": -90.10335712999995,
-      "object_id": 2577,
+      "object_id": 2905,
       "source_layer": 3,
       "sources": {
         "1": {
@@ -171,7 +171,7 @@
         "Agency": "POLICE",
         "Beat": "3A02",
         "CommonName": null,
-        "ESRI_OID": 2576,
+        "ESRI_OID": 2904,
         "Incident": "011139",
         "MapX": -90.11666736,
         "MapY": 29.97160219,
@@ -189,7 +189,7 @@
       "live_absent_by_utc": "2026-07-11T22:05:42.891900Z",
       "live_observation_count": 2,
       "lon": -90.11666735999995,
-      "object_id": 2576,
+      "object_id": 2904,
       "source_layer": 3,
       "sources": {
         "1": {
@@ -211,7 +211,7 @@
         "Agency": "POLICE",
         "Beat": "1L02",
         "CommonName": null,
-        "ESRI_OID": 1713,
+        "ESRI_OID": 2903,
         "Incident": "011133",
         "MapX": -90.0940492,
         "MapY": 29.96579121,
@@ -229,7 +229,7 @@
       "live_absent_by_utc": null,
       "live_observation_count": 0,
       "lon": -90.09404919999997,
-      "object_id": 1713,
+      "object_id": 2903,
       "source_layer": 3,
       "sources": {
         "3": {
@@ -247,7 +247,7 @@
         "Agency": "POLICE",
         "Beat": "3A02",
         "CommonName": null,
-        "ESRI_OID": 2575,
+        "ESRI_OID": 2902,
         "Incident": "011129",
         "MapX": -90.1165707,
         "MapY": 29.97269963,
@@ -265,7 +265,7 @@
       "live_absent_by_utc": "2026-07-11T22:05:42.891900Z",
       "live_observation_count": 2,
       "lon": -90.11657069999995,
-      "object_id": 2575,
+      "object_id": 2902,
       "source_layer": 3,
       "sources": {
         "1": {
@@ -287,7 +287,7 @@
         "Agency": "POLICE",
         "Beat": "2K01",
         "CommonName": null,
-        "ESRI_OID": 1712,
+        "ESRI_OID": 2901,
         "Incident": "011121",
         "MapX": -90.1322964,
         "MapY": 29.94807118,
@@ -305,7 +305,7 @@
       "live_absent_by_utc": "2026-07-11T21:06:37.353858Z",
       "live_observation_count": 1,
       "lon": -90.13229639999997,
-      "object_id": 1712,
+      "object_id": 2901,
       "source_layer": 3,
       "sources": {
         "1": {
@@ -327,7 +327,7 @@
         "Agency": "POLICE",
         "Beat": "2H04",
         "CommonName": null,
-        "ESRI_OID": 1711,
+        "ESRI_OID": 2900,
         "Incident": "011112",
         "MapX": -90.12384615,
         "MapY": 29.93527071,
@@ -345,7 +345,7 @@
       "live_absent_by_utc": "2026-07-11T21:06:37.353858Z",
       "live_observation_count": 1,
       "lon": -90.12384614999996,
-      "object_id": 1711,
+      "object_id": 2900,
       "source_layer": 3,
       "sources": {
         "1": {
@@ -367,7 +367,7 @@
         "Agency": "POLICE",
         "Beat": "2D02",
         "CommonName": null,
-        "ESRI_OID": 1710,
+        "ESRI_OID": 2899,
         "Incident": "011111",
         "MapX": -90.12692335,
         "MapY": 29.93722777,
@@ -385,7 +385,7 @@
       "live_absent_by_utc": "2026-07-11T21:06:37.353858Z",
       "live_observation_count": 1,
       "lon": -90.12692334999997,
-      "object_id": 1710,
+      "object_id": 2899,
       "source_layer": 3,
       "sources": {
         "1": {
@@ -407,7 +407,7 @@
         "Agency": "POLICE",
         "Beat": "2K01",
         "CommonName": null,
-        "ESRI_OID": 846,
+        "ESRI_OID": 2755,
         "Incident": "011109",
         "MapX": -90.12978386,
         "MapY": 29.9473566,
@@ -425,7 +425,7 @@
       "live_absent_by_utc": "2026-07-11T21:06:37.353858Z",
       "live_observation_count": 1,
       "lon": -90.12978385999997,
-      "object_id": 846,
+      "object_id": 2755,
       "source_layer": 3,
       "sources": {
         "1": {
@@ -447,7 +447,7 @@
         "Agency": "POLICE",
         "Beat": "3A02",
         "CommonName": null,
-        "ESRI_OID": 2574,
+        "ESRI_OID": 2898,
         "Incident": "011105",
         "MapX": -90.1141988,
         "MapY": 29.97209056,
@@ -465,7 +465,7 @@
       "live_absent_by_utc": "2026-07-11T22:05:42.891900Z",
       "live_observation_count": 2,
       "lon": -90.11419879999994,
-      "object_id": 2574,
+      "object_id": 2898,
       "source_layer": 3,
       "sources": {
         "1": {
@@ -487,7 +487,7 @@
         "Agency": "POLICE",
         "Beat": "2S01",
         "CommonName": null,
-        "ESRI_OID": 1709,
+        "ESRI_OID": 2897,
         "Incident": "011104",
         "MapX": -90.12120946,
         "MapY": 29.97118237,
@@ -505,7 +505,7 @@
       "live_absent_by_utc": "2026-07-11T21:06:37.353858Z",
       "live_observation_count": 1,
       "lon": -90.12120945999999,
-      "object_id": 1709,
+      "object_id": 2897,
       "source_layer": 3,
       "sources": {
         "1": {
@@ -527,7 +527,7 @@
         "Agency": "POLICE",
         "Beat": "2S01",
         "CommonName": null,
-        "ESRI_OID": 1708,
+        "ESRI_OID": 2896,
         "Incident": "011103",
         "MapX": -90.12113927,
         "MapY": 29.96983616,
@@ -545,7 +545,7 @@
       "live_absent_by_utc": "2026-07-11T21:06:37.353858Z",
       "live_observation_count": 1,
       "lon": -90.12113926999996,
-      "object_id": 1708,
+      "object_id": 2896,
       "source_layer": 3,
       "sources": {
         "1": {
@@ -567,7 +567,7 @@
         "Agency": "POLICE",
         "Beat": "2S01",
         "CommonName": null,
-        "ESRI_OID": 1707,
+        "ESRI_OID": 2895,
         "Incident": "011102",
         "MapX": -90.12564141,
         "MapY": 29.96562966,
@@ -585,7 +585,7 @@
       "live_absent_by_utc": "2026-07-11T21:06:37.353858Z",
       "live_observation_count": 1,
       "lon": -90.12564140999996,
-      "object_id": 1707,
+      "object_id": 2895,
       "source_layer": 3,
       "sources": {
         "1": {
@@ -607,7 +607,7 @@
         "Agency": "POLICE",
         "Beat": "2K02",
         "CommonName": null,
-        "ESRI_OID": 1706,
+        "ESRI_OID": 2894,
         "Incident": "011099",
         "MapX": -90.1310765,
         "MapY": 29.9563053,
@@ -625,7 +625,7 @@
       "live_absent_by_utc": "2026-07-11T21:06:37.353858Z",
       "live_observation_count": 1,
       "lon": -90.13107649999995,
-      "object_id": 1706,
+      "object_id": 2894,
       "source_layer": 3,
       "sources": {
         "1": {
@@ -647,7 +647,7 @@
         "Agency": "POLICE",
         "Beat": "2T05",
         "CommonName": null,
-        "ESRI_OID": 1705,
+        "ESRI_OID": 2893,
         "Incident": "011098",
         "MapX": -90.11240987,
         "MapY": 29.96669116,
@@ -665,7 +665,7 @@
       "live_absent_by_utc": "2026-07-11T21:06:37.353858Z",
       "live_observation_count": 1,
       "lon": -90.11240986999996,
-      "object_id": 1705,
+      "object_id": 2893,
       "source_layer": 3,
       "sources": {
         "1": {
@@ -687,7 +687,7 @@
         "Agency": "POLICE",
         "Beat": "2U03",
         "CommonName": null,
-        "ESRI_OID": 1704,
+        "ESRI_OID": 2892,
         "Incident": "011095",
         "MapX": -90.11027389,
         "MapY": 29.95707994,
@@ -705,7 +705,7 @@
       "live_absent_by_utc": "2026-07-11T21:06:37.353858Z",
       "live_observation_count": 1,
       "lon": -90.11027388999997,
-      "object_id": 1704,
+      "object_id": 2892,
       "source_layer": 3,
       "sources": {
         "1": {
@@ -768,7 +768,7 @@
         "Agency": "POLICE",
         "Beat": "1M03",
         "CommonName": null,
-        "ESRI_OID": 2573,
+        "ESRI_OID": 2891,
         "Incident": "011092",
         "MapX": -90.09246193,
         "MapY": 29.97711984,
@@ -786,7 +786,7 @@
       "live_absent_by_utc": "2026-07-11T23:07:51.984925Z",
       "live_observation_count": 3,
       "lon": -90.09246192999996,
-      "object_id": 2573,
+      "object_id": 2891,
       "source_layer": 3,
       "sources": {
         "1": {
@@ -808,7 +808,7 @@
         "Agency": "POLICE",
         "Beat": "3F01",
         "CommonName": null,
-        "ESRI_OID": 2572,
+        "ESRI_OID": 2890,
         "Incident": "011090",
         "MapX": -90.10955249,
         "MapY": 30.01153482,
@@ -826,7 +826,7 @@
       "live_absent_by_utc": "2026-07-11T23:07:51.984925Z",
       "live_observation_count": 3,
       "lon": -90.10955248999994,
-      "object_id": 2572,
+      "object_id": 2890,
       "source_layer": 3,
       "sources": {
         "1": {
@@ -848,7 +848,7 @@
         "Agency": "POLICE",
         "Beat": "3C01",
         "CommonName": null,
-        "ESRI_OID": 2571,
+        "ESRI_OID": 2889,
         "Incident": "011088",
         "MapX": -90.12114366,
         "MapY": 30.01021173,
@@ -866,7 +866,7 @@
       "live_absent_by_utc": "2026-07-11T23:07:51.984925Z",
       "live_observation_count": 3,
       "lon": -90.12114365999997,
-      "object_id": 2571,
+      "object_id": 2889,
       "source_layer": 3,
       "sources": {
         "1": {
@@ -888,7 +888,7 @@
         "Agency": "POLICE",
         "Beat": "3F01",
         "CommonName": null,
-        "ESRI_OID": 2570,
+        "ESRI_OID": 2888,
         "Incident": "011086",
         "MapX": -90.11428272,
         "MapY": 30.00683544,
@@ -906,7 +906,7 @@
       "live_absent_by_utc": "2026-07-11T23:07:51.984925Z",
       "live_observation_count": 3,
       "lon": -90.11428271999995,
-      "object_id": 2570,
+      "object_id": 2888,
       "source_layer": 3,
       "sources": {
         "1": {
@@ -928,7 +928,7 @@
         "Agency": "POLICE",
         "Beat": "2U03",
         "CommonName": null,
-        "ESRI_OID": 1703,
+        "ESRI_OID": 2887,
         "Incident": "011085",
         "MapX": -90.11161231,
         "MapY": 29.95684032,
@@ -946,7 +946,7 @@
       "live_absent_by_utc": "2026-07-11T21:06:37.353858Z",
       "live_observation_count": 1,
       "lon": -90.11161230999994,
-      "object_id": 1703,
+      "object_id": 2887,
       "source_layer": 3,
       "sources": {
         "1": {
@@ -968,7 +968,7 @@
         "Agency": "POLICE",
         "Beat": "2S02",
         "CommonName": null,
-        "ESRI_OID": 1702,
+        "ESRI_OID": 2886,
         "Incident": "011084",
         "MapX": -90.12319004,
         "MapY": 29.96226042,
@@ -986,7 +986,7 @@
       "live_absent_by_utc": "2026-07-11T21:06:37.353858Z",
       "live_observation_count": 1,
       "lon": -90.12319003999994,
-      "object_id": 1702,
+      "object_id": 2886,
       "source_layer": 3,
       "sources": {
         "1": {
@@ -1131,7 +1131,7 @@
         "Agency": "POLICE",
         "Beat": "2K01",
         "CommonName": null,
-        "ESRI_OID": 1701,
+        "ESRI_OID": 2885,
         "Incident": "011071",
         "MapX": -90.13154863,
         "MapY": 29.94878017,
@@ -1149,7 +1149,7 @@
       "live_absent_by_utc": "2026-07-11T21:06:37.353858Z",
       "live_observation_count": 1,
       "lon": -90.13154862999994,
-      "object_id": 1701,
+      "object_id": 2885,
       "source_layer": 3,
       "sources": {
         "1": {
@@ -1171,7 +1171,7 @@
         "Agency": "POLICE",
         "Beat": "2E03",
         "CommonName": null,
-        "ESRI_OID": 1700,
+        "ESRI_OID": 2884,
         "Incident": "011065",
         "MapX": -90.12007659,
         "MapY": 29.93237516,
@@ -1189,7 +1189,7 @@
       "live_absent_by_utc": "2026-07-11T21:06:37.353858Z",
       "live_observation_count": 1,
       "lon": -90.12007658999994,
-      "object_id": 1700,
+      "object_id": 2884,
       "source_layer": 3,
       "sources": {
         "1": {
@@ -1211,7 +1211,7 @@
         "Agency": "POLICE",
         "Beat": "3C02",
         "CommonName": null,
-        "ESRI_OID": 2569,
+        "ESRI_OID": 2883,
         "Incident": "011060",
         "MapX": -90.11724706,
         "MapY": 30.00627723,
@@ -1229,7 +1229,7 @@
       "live_absent_by_utc": "2026-07-11T23:07:51.984925Z",
       "live_observation_count": 3,
       "lon": -90.11724705999995,
-      "object_id": 2569,
+      "object_id": 2883,
       "source_layer": 3,
       "sources": {
         "1": {
@@ -1251,7 +1251,7 @@
         "Agency": "POLICE",
         "Beat": "1L02",
         "CommonName": null,
-        "ESRI_OID": 839,
+        "ESRI_OID": 2747,
         "Incident": "011056",
         "MapX": -90.09430157,
         "MapY": 29.96608668,
@@ -1269,7 +1269,7 @@
       "live_absent_by_utc": "2026-07-11T23:07:51.984925Z",
       "live_observation_count": 3,
       "lon": -90.09430156999997,
-      "object_id": 839,
+      "object_id": 2747,
       "source_layer": 3,
       "sources": {
         "1": {
@@ -1332,7 +1332,7 @@
         "Agency": "POLICE",
         "Beat": "2H02",
         "CommonName": null,
-        "ESRI_OID": 1699,
+        "ESRI_OID": 2882,
         "Incident": "011054",
         "MapX": -90.12909781,
         "MapY": 29.94152232,
@@ -1350,7 +1350,7 @@
       "live_absent_by_utc": "2026-07-11T21:06:37.353858Z",
       "live_observation_count": 1,
       "lon": -90.12909780999996,
-      "object_id": 1699,
+      "object_id": 2882,
       "source_layer": 3,
       "sources": {
         "1": {
@@ -1372,7 +1372,7 @@
         "Agency": "POLICE",
         "Beat": "2L01",
         "CommonName": null,
-        "ESRI_OID": 1698,
+        "ESRI_OID": 2881,
         "Incident": "011053",
         "MapX": -90.12509542,
         "MapY": 29.94342201,
@@ -1390,7 +1390,7 @@
       "live_absent_by_utc": "2026-07-11T21:06:37.353858Z",
       "live_observation_count": 1,
       "lon": -90.12509541999998,
-      "object_id": 1698,
+      "object_id": 2881,
       "source_layer": 3,
       "sources": {
         "1": {
@@ -1412,7 +1412,7 @@
         "Agency": "POLICE",
         "Beat": "6E03",
         "CommonName": null,
-        "ESRI_OID": 1697,
+        "ESRI_OID": 2880,
         "Incident": "011048",
         "MapX": -90.07752016,
         "MapY": 29.93620094,
@@ -1430,7 +1430,7 @@
       "live_absent_by_utc": "2026-07-11T21:06:37.353858Z",
       "live_observation_count": 1,
       "lon": -90.07752015999995,
-      "object_id": 1697,
+      "object_id": 2880,
       "source_layer": 3,
       "sources": {
         "1": {
@@ -1452,7 +1452,7 @@
         "Agency": "POLICE",
         "Beat": "6Q02",
         "CommonName": null,
-        "ESRI_OID": 1696,
+        "ESRI_OID": 2879,
         "Incident": "011047",
         "MapX": -90.09200844,
         "MapY": 29.92926647,
@@ -1470,7 +1470,7 @@
       "live_absent_by_utc": "2026-07-11T21:06:37.353858Z",
       "live_observation_count": 1,
       "lon": -90.09200843999997,
-      "object_id": 1696,
+      "object_id": 2879,
       "source_layer": 3,
       "sources": {
         "1": {
@@ -1492,7 +1492,7 @@
         "Agency": "POLICE",
         "Beat": "2M01",
         "CommonName": null,
-        "ESRI_OID": 1695,
+        "ESRI_OID": 2878,
         "Incident": "011046",
         "MapX": -90.11972964,
         "MapY": 29.94260054,
@@ -1510,7 +1510,7 @@
       "live_absent_by_utc": "2026-07-11T21:06:37.353858Z",
       "live_observation_count": 1,
       "lon": -90.11972963999995,
-      "object_id": 1695,
+      "object_id": 2878,
       "source_layer": 3,
       "sources": {
         "1": {
@@ -1532,7 +1532,7 @@
         "Agency": "POLICE",
         "Beat": "2M03",
         "CommonName": null,
-        "ESRI_OID": 1694,
+        "ESRI_OID": 2877,
         "Incident": "011045",
         "MapX": -90.11662716,
         "MapY": 29.94084617,
@@ -1550,7 +1550,7 @@
       "live_absent_by_utc": "2026-07-11T21:06:37.353858Z",
       "live_observation_count": 1,
       "lon": -90.11662715999995,
-      "object_id": 1694,
+      "object_id": 2877,
       "source_layer": 3,
       "sources": {
         "1": {
@@ -1572,7 +1572,7 @@
         "Agency": "POLICE",
         "Beat": "2U04",
         "CommonName": null,
-        "ESRI_OID": 1693,
+        "ESRI_OID": 2876,
         "Incident": "011044",
         "MapX": -90.1086163,
         "MapY": 29.96034099,
@@ -1590,7 +1590,7 @@
       "live_absent_by_utc": "2026-07-11T21:06:37.353858Z",
       "live_observation_count": 1,
       "lon": -90.10861629999994,
-      "object_id": 1693,
+      "object_id": 2876,
       "source_layer": 3,
       "sources": {
         "1": {
@@ -1612,7 +1612,7 @@
         "Agency": "POLICE",
         "Beat": "3A02",
         "CommonName": null,
-        "ESRI_OID": 1094,
+        "ESRI_OID": 2875,
         "Incident": "011042",
         "MapX": -90.109527,
         "MapY": 29.96907859,
@@ -1630,7 +1630,7 @@
       "live_absent_by_utc": "2026-07-11T23:07:51.984925Z",
       "live_observation_count": 3,
       "lon": -90.10952699999996,
-      "object_id": 1094,
+      "object_id": 2875,
       "source_layer": 3,
       "sources": {
         "1": {
@@ -1693,7 +1693,7 @@
         "Agency": "POLICE",
         "Beat": "2L02",
         "CommonName": null,
-        "ESRI_OID": 1692,
+        "ESRI_OID": 2874,
         "Incident": "011039",
         "MapX": -90.12174694,
         "MapY": 29.9438059,
@@ -1711,7 +1711,7 @@
       "live_absent_by_utc": "2026-07-11T21:06:37.353858Z",
       "live_observation_count": 4,
       "lon": -90.12174693999998,
-      "object_id": 1692,
+      "object_id": 2874,
       "source_layer": 3,
       "sources": {
         "1": {
@@ -1774,7 +1774,7 @@
         "Agency": "POLICE",
         "Beat": "3A02",
         "CommonName": null,
-        "ESRI_OID": 1093,
+        "ESRI_OID": 2873,
         "Incident": "011024",
         "MapX": -90.11351743,
         "MapY": 29.97103788,
@@ -1792,7 +1792,7 @@
       "live_absent_by_utc": "2026-07-11T22:05:42.891900Z",
       "live_observation_count": 7,
       "lon": -90.11351742999994,
-      "object_id": 1093,
+      "object_id": 2873,
       "source_layer": 3,
       "sources": {
         "1": {
@@ -1855,7 +1855,7 @@
         "Agency": "POLICE",
         "Beat": "3E01",
         "CommonName": null,
-        "ESRI_OID": 1092,
+        "ESRI_OID": 2872,
         "Incident": "011015",
         "MapX": -90.10963999,
         "MapY": 29.99179954,
@@ -1873,7 +1873,7 @@
       "live_absent_by_utc": "2026-07-11T22:05:42.891900Z",
       "live_observation_count": 8,
       "lon": -90.10963998999995,
-      "object_id": 1092,
+      "object_id": 2872,
       "source_layer": 3,
       "sources": {
         "1": {
@@ -1936,7 +1936,7 @@
         "Agency": "POLICE",
         "Beat": "6P01",
         "CommonName": null,
-        "ESRI_OID": 1691,
+        "ESRI_OID": 2871,
         "Incident": "011011",
         "MapX": -90.09194152,
         "MapY": 29.9264779,
@@ -1954,7 +1954,7 @@
       "live_absent_by_utc": "2026-07-11T21:06:37.353858Z",
       "live_observation_count": 7,
       "lon": -90.09194151999998,
-      "object_id": 1691,
+      "object_id": 2871,
       "source_layer": 3,
       "sources": {
         "1": {
@@ -2052,6 +2052,6 @@
       "title": "OVERPASS S CARROLLTON EAST"
     }
   ],
-  "last_archive_run_utc": "2026-12-30T05:21:38.446843Z",
+  "last_archive_run_utc": "2026-12-31T07:55:53.174364Z",
   "timezone": "America/Chicago"
 }
