@@ -1,5 +1,5 @@
 {
-  "active_count": 1,
+  "active_count": 0,
   "date": "2026-12-30",
   "event_count": 1,
   "events": [
@@ -31,7 +31,7 @@
       "event_time_local": "2026-12-30T14:00:40-06:00",
       "incident": "030534",
       "lat": 30.012555470000052,
-      "live_absent_by_utc": null,
+      "live_absent_by_utc": "2026-12-31T01:07:23.435597Z",
       "live_observation_count": 1,
       "lon": -89.98599345999997,
       "object_id": 1,
@@ -47,6 +47,6 @@
       "title": "FLOOD EVENT"
     }
   ],
-  "last_archive_run_utc": "2026-12-30T20:12:04.285242Z",
+  "last_archive_run_utc": "2026-12-31T01:07:23.435597Z",
   "timezone": "America/Chicago"
 }
